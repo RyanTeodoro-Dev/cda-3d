@@ -1,0 +1,36 @@
+<a class="product-card" [routerLink]="['/produto', product.slug]">
+  <div class="product-card__thumb" [style.background]="product.tint">
+    @if (product.badge) {
+      <span
+        class="badge product-card__badge"
+        [class.badge--novo]="product.badge === 'Novo'"
+        [class.badge--desconto]="product.badge === 'Oferta'"
+        [class.badge--top]="product.badge === 'Mais vendido'"
+      >{{ product.badge }}</span>
+    }
+    @if (discountPercent) {
+      <span class="badge badge--desconto product-card__badge product-card__badge--discount">-{{ discountPercent }}%</span>
+    }
+    @if (product.images?.length) {
+      <img [src]="product.images![0]" [alt]="product.name" class="product-card__photo" />
+    } @else {
+      <i class="{{ product.icon }} product-card__icon" aria-hidden="true"></i>
+    }
+  </div>
+
+  <div class="product-card__body">
+    <p class="product-card__name">{{ product.name }}</p>
+
+    <div class="product-card__price-row">
+      <span class="product-card__price">{{ formatPrice(product.price) }}</span>
+      @if (product.compareAtPrice) {
+        <span class="product-card__compare">{{ formatPrice(product.compareAtPrice) }}</span>
+      }
+    </div>
+
+    <button type="button" class="btn btn--primary btn--compact btn--block btn--cart-slide" (click)="onAddToCart($event)">
+      <span class="btn__label">Adicionar no carrinho</span>
+      <i class="ri-shopping-cart-2-line btn__icon" aria-hidden="true"></i>
+    </button>
+  </div>
+</a>

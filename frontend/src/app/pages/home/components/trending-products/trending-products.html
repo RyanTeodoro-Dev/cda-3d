@@ -1,0 +1,22 @@
+<section class="section trending" appRevealOnScroll>
+  <div class="container">
+    <div class="section-heading section-heading--split">
+      <div>
+        <span class="section-heading__eyebrow">Mais procurados</span>
+        <h2 class="section-heading__title">Produtos em destaque</h2>
+        <p class="section-heading__desc">Os favoritos de quem já fez pedido com a gente.</p>
+      </div>
+
+      <a routerLink="/loja" class="trending__link">
+        Ver tudo
+        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="trending__grid">
+      @for (product of items; track product.id) {
+        <app-product-card [product]="product" (addToCart)="onAddToCart($event)"></app-product-card>
+      }
+    </div>
+  </div>
+</section>

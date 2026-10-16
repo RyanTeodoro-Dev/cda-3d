@@ -1,0 +1,168 @@
+<section class="section checkout-page">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__eyebrow">Finalizar pedido</span>
+      <h1 class="section-heading__title">Endereço de entrega</h1>
+      <p class="section-heading__desc">
+        Confirme os dados abaixo — seu pedido será enviado para o nosso WhatsApp com todos os detalhes.
+      </p>
+    </div>
+
+    @if (cart.lines().length > 0) {
+      <form class="checkout-page__grid" [formGroup]="form" (ngSubmit)="confirmOrder()">
+        <div class="checkout-form">
+          <label class="field">
+            <span>CEP</span>
+            <div class="field__cep">
+              <input
+                type="text"
+                inputmode="numeric"
+                placeholder="00000-000"
+                maxlength="9"
+                formControlName="zip"
+                [class.is-invalid]="form.controls.zip.invalid && form.controls.zip.touched"
+                (input)="onCepInput($event)"
+                (blur)="lookupCep()"
+              />
+              @if (cepLoading()) {
+                <i class="ri-loader-4-line field__cep-icon field__cep-icon--loading" aria-hidden="true"></i>
+              } @else if (cepFound()) {
+                <i class="ri-checkbox-circle-fill field__cep-icon field__cep-icon--ok" aria-hidden="true"></i>
+              }
+            </div>
+            @if (cepError()) {
+              <span class="field__hint field__hint--error">{{ cepError() }}</span>
+            } @else {
+              <span class="field__hint">Digite o CEP que a gente já preenche o resto do endereço.</span>
+            }
+          </label>
+
+          <div class="form-row form-row--split">
+            <label class="field">
+              <span>Rua / Avenida</span>
+              <input type="text" formControlName="street" [class.is-invalid]="form.controls.street.invalid && form.controls.street.touched" />
+            </label>
+
+            <label class="field field--narrow">
+              <span>Número</span>
+              <input type="text" formControlName="number" [class.is-invalid]="form.controls.number.invalid && form.controls.number.touched" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Complemento (opcional)</span>
+            <input type="text" formControlName="complement" />
+          </label>
+
+          <label class="field">
+            <span>Bairro</span>
+            <input type="text" formControlName="district" [class.is-invalid]="form.controls.district.invalid && form.controls.district.touched" />
+          </label>
+
+          <div class="form-row form-row--split">
+            <label class="field">
+              <span>Cidade</span>
+              <input type="text" formControlName="city" [class.is-invalid]="form.controls.city.invalid && form.controls.city.touched" />
+            </label>
+
+            <label class="field field--narrow">
+              <span>UF</span>
+              <input type="text" maxlength="2" formControlName="state" [class.is-invalid]="form.controls.state.invalid && form.controls.state.touched" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Observação (opcional)</span>
+            <textarea rows="3" formControlName="note" placeholder="Ex.: casa de portão azul, em frente à padaria..."></textarea>
+          </label>
+        </div>
+
+        <aside class="checkout-summary">
+          <h2>Resumo do pedido</h2>
+
+          <div class="checkout-summary__list">
+            @for (line of cart.lines(); track line.product.id) {
+              <div class="checkout-summary__item">
+                <span>{{ line.product.name }} x{{ line.item.qty }}</span>
+                <strong>{{ formatPrice(line.product.price * line.item.qty) }}</strong>
+              </div>
+            }
+          </div>
+
+          <div class="checkout-summary__item">
+            <span>Subtotal</span>
+            <strong>{{ formatPrice(cart.subtotal()) }}</strong>
+          </div>
+
+          @if (freteLoading()) {
+            <div class="checkout-summary__item">
+              <span>Frete</span>
+              <span class="checkout-summary__frete-loading">Calculando...</span>
+            </div>
+          } @else if (freteOpcoes().length > 0) {
+            <div class="checkout-frete-opcoes">
+              @for (opcao of freteOpcoes(); track opcao.servico) {
+                <label class="checkout-frete-opcao" [class.is-selected]="frete()?.servico === opcao.servico">
+                  <input
+                    type="radio"
+                    name="frete"
+                    [checked]="frete()?.servico === opcao.servico"
+                    (change)="selecionarFrete(opcao.servico)"
+                  />
+                  <span class="checkout-frete-opcao__info">
+                    <strong>{{ opcao.servico }}</strong>
+                    @if (opcao.prazoDias) {
+                      <span>até {{ opcao.prazoDias }} dias úteis</span>
+                    }
+                  </span>
+                  <strong class="checkout-frete-opcao__preco">
+                    @if (opcao.preco === 0) {
+                      Grátis
+                    } @else {
+                      {{ formatPrice(opcao.preco) }}
+                    }
+                  </strong>
+                </label>
+              }
+            </div>
+          } @else {
+            <div class="checkout-summary__item">
+              <span>Frete</span>
+              <span class="checkout-summary__frete-loading">Informe o CEP</span>
+            </div>
+          }
+
+          <div class="checkout-summary__total">
+            <span>Total</span>
+            <strong>{{ formatPrice(total()) }}</strong>
+          </div>
+
+          @if (freteError()) {
+            <p class="checkout-summary__note">{{ freteError() }}</p>
+          } @else if (!frete()) {
+            <p class="checkout-summary__note">Forma de pagamento combinada direto no WhatsApp.</p>
+          }
+
+          <button type="submit" class="btn btn--primary btn--block btn--cart-slide">
+            <span class="btn__label">Confirmar pedido pelo WhatsApp</span>
+            <i class="ri-whatsapp-line btn__icon" aria-hidden="true"></i>
+          </button>
+
+          <a routerLink="/carrinho" class="checkout-summary__back">Voltar ao carrinho</a>
+
+          <div class="checkout-secure">
+            <i class="ri-shield-check-fill checkout-secure__shield" aria-hidden="true"></i>
+            <span class="checkout-secure__text">Compra 100% segura</span>
+            <img class="checkout-secure__logo" src="img/selos/mercado-pago.png" alt="Mercado Pago" width="110" height="42" />
+          </div>
+        </aside>
+      </form>
+    } @else {
+      <div class="checkout-page__empty">
+        <i class="ri-shopping-cart-2-line" aria-hidden="true"></i>
+        <p>Seu carrinho está vazio.</p>
+        <a routerLink="/loja" class="btn btn--primary">Ver produtos</a>
+      </div>
+    }
+  </div>
+</section>

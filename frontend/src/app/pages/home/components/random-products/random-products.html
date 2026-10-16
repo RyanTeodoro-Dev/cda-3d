@@ -1,0 +1,22 @@
+<section class="section random-products" appRevealOnScroll>
+  <div class="container">
+    <div class="section-heading section-heading--split">
+      <div>
+        <span class="section-heading__eyebrow">Descubra mais</span>
+        <h2 class="section-heading__title">Você também pode gostar</h2>
+        <p class="section-heading__desc">Uma seleção do nosso catálogo pra você se inspirar.</p>
+      </div>
+
+      <a routerLink="/loja" class="random-products__link">
+        Ver tudo
+        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="random-products__grid">
+      @for (product of items; track product.id) {
+        <app-product-card [product]="product" (addToCart)="onAddToCart($event)"></app-product-card>
+      }
+    </div>
+  </div>
+</section>

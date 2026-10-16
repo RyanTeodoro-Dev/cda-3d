@@ -1,0 +1,118 @@
+/* Mesmo estilo do carrossel da home (cantos bem arredondados, proporção
+   fixa 18:5 pra caber as artes 1800x500 sem cortar nem esticar). Troca de
+   imagem conforme a categoria selecionada em shop.ts. */
+.shop__banner {
+  max-width: 2200px;
+  margin-inline: auto;
+  margin-bottom: 32px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.shop__banner img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 18 / 5;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Mesmo teto de largura do .shop__grid, centralizado igual — assim o
+   título começa alinhado com o início da fileira de categorias/produtos
+   em vez de ficar preso lá na pontinha esquerda da tela. */
+.shop__header {
+  max-width: 1200px;
+  margin-inline: auto;
+  margin-bottom: 24px;
+}
+
+.shop__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--cor-borda);
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--cor-primaria);
+}
+
+.filter-chip.is-active {
+  background: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #fff;
+}
+
+/* Grade travada num teto de largura (o .container do site é full-bleed
+   de propósito) pra caber 5 colunas num tamanho de card normal, em vez
+   de esticar 4 colunas enormes numa tela larga. */
+.shop__grid {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.shop__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 0;
+  color: var(--texto-secundario);
+}
+
+.shop__empty i {
+  font-size: 2.4rem;
+  color: var(--cor-borda);
+}
+
+@media (max-width: 1280px) {
+  .shop__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .shop__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .shop__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .shop__grid > app-product-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 6px);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .shop__banner {
+    border-radius: 18px;
+    margin-bottom: 24px;
+  }
+}

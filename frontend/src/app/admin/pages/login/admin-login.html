@@ -1,0 +1,82 @@
+<div class="adm-login">
+  <section class="adm-login__panel">
+    <div class="adm-login__form-wrap">
+      <div class="adm-login__brand adm-anim adm-anim--1">
+        <span class="adm-login__brand-mark">CDA</span>
+        <span class="adm-login__brand-text">3D</span>
+      </div>
+
+      <h1 class="adm-login__title adm-anim adm-anim--2">Painel administrativo</h1>
+      <p class="adm-login__subtitle adm-anim adm-anim--3">Entre com sua conta para gerenciar o catálogo da CDA 3D</p>
+
+      <form class="adm-login__form" [formGroup]="form" (ngSubmit)="submit()">
+        <div class="adm-login__field adm-anim adm-anim--4">
+          <label class="adm-login__label" for="user">Usuário</label>
+          <div class="adm-login__glass">
+            <i class="ri-user-3-line adm-login__field-icon" aria-hidden="true"></i>
+            <input id="user" type="text" formControlName="user" autocomplete="username" placeholder="Digite seu usuário" />
+          </div>
+        </div>
+
+        <div class="adm-login__field adm-anim adm-anim--5">
+          <label class="adm-login__label" for="password">Senha</label>
+          <div class="adm-login__glass">
+            <i class="ri-lock-2-line adm-login__field-icon" aria-hidden="true"></i>
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+              placeholder="Digite sua senha"
+            />
+            <button type="button" class="adm-login__toggle-pass" (click)="togglePassword()" [attr.aria-label]="showPassword() ? 'Esconder senha' : 'Mostrar senha'">
+              <i [class]="showPassword() ? 'ri-eye-off-line' : 'ri-eye-line'" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        @if (error()) {
+          <p class="adm-login__error adm-anim adm-anim--5">
+            <i class="ri-error-warning-line" aria-hidden="true"></i>
+            {{ error() }}
+          </p>
+        }
+
+        <button type="submit" class="adm-login__submit adm-anim adm-anim--6" [disabled]="submitting()">
+          {{ submitting() ? 'Entrando...' : 'Entrar' }}
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section class="adm-login__hero">
+    <div class="adm-login__hero-image"></div>
+    <div class="adm-login__hero-overlay"></div>
+
+    <div class="adm-login__chips">
+      <div class="adm-login__chip adm-chip-anim adm-chip-anim--1">
+        <span class="adm-login__chip-icon"><i class="ri-box-3-fill" aria-hidden="true"></i></span>
+        <div>
+          <strong>Catálogo completo</strong>
+          <p>Cadastre e edite todos os produtos da loja em um só lugar.</p>
+        </div>
+      </div>
+
+      <div class="adm-login__chip adm-chip-anim adm-chip-anim--2">
+        <span class="adm-login__chip-icon"><i class="ri-image-2-fill" aria-hidden="true"></i></span>
+        <div>
+          <strong>Fotos e cores</strong>
+          <p>Gerencie fotos, variações de cor e detalhes de cada peça.</p>
+        </div>
+      </div>
+
+      <div class="adm-login__chip adm-chip-anim adm-chip-anim--3">
+        <span class="adm-login__chip-icon"><i class="ri-shield-check-fill" aria-hidden="true"></i></span>
+        <div>
+          <strong>Acesso restrito</strong>
+          <p>Só a equipe CDA 3D consegue entrar neste painel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

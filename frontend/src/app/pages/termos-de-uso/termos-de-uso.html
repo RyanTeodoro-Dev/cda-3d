@@ -1,0 +1,83 @@
+<section class="section legal-page">
+  <div class="container legal-page__container">
+    <a routerLink="/" class="legal-page__back">
+      <i class="ri-arrow-left-line" aria-hidden="true"></i>
+      Voltar para o início
+    </a>
+
+    <div class="section-heading">
+      <span class="section-heading__eyebrow">Legal</span>
+      <h1 class="section-heading__title">Termos de Uso</h1>
+      <p class="section-heading__desc">Última atualização: {{ updatedAt }}</p>
+    </div>
+
+    <article class="legal-content">
+      <section>
+        <h2>1. Aceitação dos termos</h2>
+        <p>
+          Ao acessar e usar o site da CDA 3D, você concorda com estes Termos de Uso. Se você não concordar com
+          alguma parte destes termos, pedimos que não utilize o site.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Sobre a CDA 3D</h2>
+        <p>
+          A CDA 3D (CNPJ 67.025.802/0001-27) é um negócio de impressão 3D sob encomenda. Produzimos miniaturas,
+          itens de decoração, organizadores e presentes personalizados a partir dos pedidos feitos por este site.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Pedidos e pagamento</h2>
+        <p>
+          Os produtos são escolhidos e adicionados ao carrinho diretamente no site. Ao finalizar a compra, os
+          detalhes do pedido (itens, endereço de entrega e eventuais observações) são enviados para o nosso
+          WhatsApp, onde a forma de pagamento e os últimos detalhes são combinados diretamente com você antes da
+          confirmação do pedido.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Prazos de produção e entrega</h2>
+        <p>
+          Cada peça é produzida sob encomenda, então o prazo de produção varia conforme o produto (indicado na
+          página de cada item). O prazo de entrega é combinado separadamente, de acordo com o endereço informado.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Trocas e devoluções</h2>
+        <p>
+          Caso o produto recebido apresente algum problema (defeito de impressão, divergência do combinado, avaria
+          no transporte), entre em contato pelo WhatsApp para resolvermos a troca ou o reparo.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Conteúdo enviado por você</h2>
+        <p>
+          Se você enviar uma referência, foto, nome ou desenho para personalizar um produto, você garante ter o
+          direito de uso desse conteúdo e autoriza a CDA 3D a utilizá-lo exclusivamente para produzir o item
+          encomendado.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Alterações nestes termos</h2>
+        <p>
+          Podemos atualizar estes Termos de Uso periodicamente. A versão mais recente estará sempre disponível
+          nesta página, com a data da última atualização.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Contato</h2>
+        <p>
+          Dúvidas sobre estes termos podem ser enviadas pelo nosso
+          <a [href]="'https://wa.me/' + whatsappNumber" target="_blank" rel="noopener">WhatsApp</a>.
+        </p>
+      </section>
+    </article>
+  </div>
+</section>

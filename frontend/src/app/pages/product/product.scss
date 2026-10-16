@@ -1,0 +1,343 @@
+/* Teto de largura pra página inteira (o .container do site é full-bleed
+   — sem isso a foto e os cards de "você também pode gostar" ficavam
+   esticados e enormes em telas largas). Isso vale tanto pro grid
+   principal quanto pro grid de relacionados, já que os dois usam essa
+   mesma classe .container. */
+.product-page .container {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.product-page__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.product-page__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-page__thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.product-page__icon {
+  font-size: 6rem;
+  color: rgba(var(--cor-primaria-rgb), 0.35);
+}
+
+.product-page__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-page__badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+}
+
+.product-page__badge--discount {
+  left: auto;
+  right: 20px;
+}
+
+.product-page__thumbs {
+  display: flex;
+  gap: 10px;
+}
+
+.product-page__thumb-btn {
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border-radius: var(--radius-btn);
+  border: 2px solid var(--cor-borda);
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+  transition: border-color 0.2s ease;
+}
+
+.product-page__thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-page__thumb-btn.is-active {
+  border-color: var(--cor-primaria);
+}
+
+.product-page__info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.product-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.product-page__back:hover {
+  color: var(--cor-primaria);
+}
+
+.product-page__name {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.product-page__price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.product-page__price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.product-page__compare {
+  font-size: 1rem;
+  color: var(--texto-secundario);
+  text-decoration: line-through;
+}
+
+.product-page__discount-pill {
+  font-size: 0.8rem;
+}
+
+.product-page__desc {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ==================== SELETOR DE COR ==================== */
+.product-page__colors-single {
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+}
+
+.product-page__colors-single strong {
+  color: var(--cor-texto);
+}
+
+.product-page__colors {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-page__colors-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-secundario);
+}
+
+.product-page__colors-label strong {
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--cor-texto);
+}
+
+.product-page__colors-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.color-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--cor-borda);
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.color-swatch:hover {
+  border-color: var(--cor-primaria);
+}
+
+.color-swatch.is-active {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.color-swatch__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-borda);
+  flex-shrink: 0;
+}
+
+.product-page__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-page__highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+}
+
+.product-page__highlights i {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 1.05rem;
+  color: var(--cor-primaria);
+}
+
+.product-page__details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: var(--radius-card);
+  background: var(--fundo-claro);
+}
+
+.product-page__detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.86rem;
+}
+
+.product-page__detail dt {
+  color: var(--texto-secundario);
+}
+
+.product-page__detail dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+.product-page__prazo {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--texto-secundario);
+  line-height: 1.6;
+}
+
+.product-page__prazo i {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--cor-primaria);
+}
+
+.product-page__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.product-page__buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.product-page__buttons .btn {
+  flex: 1;
+}
+
+@media (max-width: 480px) {
+  .product-page__buttons {
+    flex-direction: column;
+  }
+}
+
+.product-page__not-found {
+  text-align: center;
+  padding-block: 96px;
+}
+
+.product-page__not-found i {
+  font-size: 3rem;
+  color: var(--cor-borda);
+}
+
+.product-page__not-found p {
+  margin: 16px 0 24px;
+  color: var(--texto-secundario);
+}
+
+.product-page__not-found .btn {
+  display: inline-flex;
+  margin-inline: auto;
+}
+
+@media (max-width: 800px) {
+  .product-page__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.product-page__related {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.product-page__related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .product-page__related-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .product-page__related-grid > app-product-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 6px);
+    justify-self: center;
+  }
+}

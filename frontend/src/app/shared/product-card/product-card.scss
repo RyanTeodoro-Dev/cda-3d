@@ -1,0 +1,130 @@
+/* display:block porque, por padrão, o elemento do componente
+   (app-product-card) fica "inline". min-width:0 evita a pegadinha
+   clássica do grid: uma coluna "1fr" tem mínimo "auto" por padrão, então
+   um nome em uma linha só (white-space:nowrap) forçaria a coluna a
+   crescer pro tamanho do texto INTEIRO pra caber — mesmo cortado com
+   "...", isso deixava as colunas com larguras diferentes e, por tabela,
+   os cards com alturas diferentes. */
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.product-card__thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__icon {
+  font-size: 3rem;
+  color: rgba(var(--cor-primaria-rgb), 0.35);
+}
+
+.product-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.product-card__badge--discount {
+  left: auto;
+  right: 12px;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+  padding: 16px;
+}
+
+/* Sempre 1 linha: nomes grandes cortam com reticências, então toda
+   fileira do grid fica com a mesma altura — sem sobra de espaço em
+   branco pros nomes mais curtos. */
+.product-card__name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.product-card__price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.product-card__compare {
+  font-size: 0.82rem;
+  color: var(--texto-secundario);
+  text-decoration: line-through;
+}
+
+@media (max-width: 640px) {
+  .product-card__icon {
+    font-size: 2.1rem;
+  }
+
+  .product-card__body {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .product-card__name {
+    font-size: 0.78rem;
+  }
+
+  .product-card__price {
+    font-size: 0.88rem;
+  }
+
+  .product-card__compare {
+    font-size: 0.72rem;
+  }
+
+  .product-card__badge {
+    top: 8px;
+    left: 8px;
+    font-size: 0.68rem;
+    padding: 3px 8px;
+  }
+
+  .product-card__badge--discount {
+    left: auto;
+    right: 8px;
+  }
+
+  .product-card .btn {
+    padding-block: 9px;
+    font-size: 0.76rem;
+  }
+}

@@ -1,0 +1,335 @@
+:host {
+  display: block;
+}
+
+.adm-login {
+  --adm-accent: var(--cor-primaria);
+  --adm-accent-hover: var(--cor-primaria-hover);
+  --adm-accent-soft: rgba(var(--cor-primaria-rgb), 0.08);
+  --adm-bg: #ffffff;
+  --adm-text: var(--cor-texto);
+  --adm-text-secondary: var(--texto-secundario);
+  --adm-border: var(--cor-borda);
+
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--adm-bg);
+  color: var(--adm-text);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ==================== PAINEL ESQUERDO (FORM) ==================== */
+.adm-login__panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.adm-login__form-wrap {
+  width: 100%;
+  max-width: 400px;
+}
+
+.adm-login__brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.adm-login__brand-mark {
+  font-size: 1.4rem;
+  color: var(--cor-primaria);
+}
+
+.adm-login__brand-text {
+  font-size: 1.4rem;
+  color: var(--cor-detalhe);
+}
+
+.adm-login__title {
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--cor-primaria);
+  margin-bottom: 8px;
+}
+
+.adm-login__subtitle {
+  color: var(--adm-text-secondary);
+  font-size: 0.92rem;
+  margin-bottom: 28px;
+}
+
+.adm-login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.adm-login__label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--adm-text-secondary);
+  margin-bottom: 6px;
+}
+
+.adm-login__glass {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  border: 1.5px solid var(--adm-border);
+  background: #fff;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.adm-login__glass:focus-within {
+  border-color: var(--adm-accent);
+  background: var(--adm-accent-soft);
+}
+
+.adm-login__field-icon {
+  flex-shrink: 0;
+  margin-left: 16px;
+  font-size: 1.05rem;
+  color: var(--adm-text-secondary);
+}
+
+.adm-login__glass input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 14px 14px;
+  font-size: 0.92rem;
+  color: var(--adm-text);
+}
+
+.adm-login__glass input::placeholder {
+  color: rgba(92, 98, 112, 0.45);
+}
+
+.adm-login__toggle-pass {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--adm-text-secondary);
+  font-size: 1.05rem;
+  transition: color 0.2s ease;
+}
+
+.adm-login__toggle-pass:hover {
+  color: var(--adm-text);
+}
+
+.adm-login__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--cor-erro-fundo);
+  border: 1px solid rgba(214, 69, 69, 0.3);
+  color: var(--cor-erro-texto);
+  font-size: 0.85rem;
+}
+
+.adm-login__submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: var(--adm-accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.adm-login__submit:hover {
+  background: var(--adm-accent-hover);
+}
+
+.adm-login__submit:active {
+  transform: scale(0.98);
+}
+
+/* ==================== PAINEL DIREITO (HERO) ====================
+   Bloco navy/dourado da marca (nada de preto/roxo) com a textura de
+   linhas horizontais lembrando camadas de impressão 3D. */
+.adm-login__hero {
+  position: relative;
+  flex: 1;
+  display: none;
+  overflow: hidden;
+  margin: 16px 16px 16px 0;
+  border-radius: 28px;
+}
+
+.adm-login__hero-image {
+  position: absolute;
+  inset: 0;
+  /* A foto fica em cima (1º layer) — os degradês abaixo só aparecem como
+     fallback enquanto não tem foto em /img/admin/login-hero.webp. */
+  background-image:
+    url('/img/admin/login-hero.webp'),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 14px),
+    radial-gradient(circle at 20% 15%, rgba(192, 160, 58, 0.45), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(255, 255, 255, 0.12), transparent 50%),
+    linear-gradient(155deg, #2f4290 0%, var(--cor-primaria) 55%, var(--cor-primaria-hover) 100%);
+  background-size: cover;
+  background-position: center 25%;
+}
+
+.adm-login__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(20, 24, 45, 0.3) 0%, rgba(20, 24, 45, 0) 35%);
+}
+
+.adm-login__chips {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 40px;
+}
+
+.adm-login__chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 340px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-md);
+}
+
+.adm-login__chip-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(var(--cor-primaria-rgb), 0.1);
+  color: var(--cor-primaria);
+  font-size: 1.1rem;
+}
+
+.adm-login__chip strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+  margin-bottom: 3px;
+}
+
+.adm-login__chip p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--texto-secundario);
+}
+
+@media (min-width: 900px) {
+  .adm-login__hero {
+    display: block;
+  }
+}
+
+/* ==================== ANIMAÇÕES DE ENTRADA ==================== */
+@keyframes admFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes admChipIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.adm-anim {
+  opacity: 0;
+  animation: admFadeSlideIn 0.6s ease-out forwards;
+}
+
+.adm-anim--1 {
+  animation-delay: 0.05s;
+}
+.adm-anim--2 {
+  animation-delay: 0.12s;
+}
+.adm-anim--3 {
+  animation-delay: 0.19s;
+}
+.adm-anim--4 {
+  animation-delay: 0.26s;
+}
+.adm-anim--5 {
+  animation-delay: 0.33s;
+}
+.adm-anim--6 {
+  animation-delay: 0.4s;
+}
+.adm-anim--7 {
+  animation-delay: 0.47s;
+}
+
+.adm-chip-anim {
+  opacity: 0;
+  animation: admChipIn 0.6s ease-out forwards;
+}
+
+.adm-chip-anim--1 {
+  animation-delay: 0.5s;
+}
+.adm-chip-anim--2 {
+  animation-delay: 0.62s;
+}
+.adm-chip-anim--3 {
+  animation-delay: 0.74s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-anim,
+  .adm-chip-anim {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,51 @@
+<section class="shop section">
+  <div class="container">
+    <div class="shop__banner">
+      <img [src]="bannerImage()" [alt]="activeCategory() ? categoryName(activeCategory()!) : 'Todos os produtos'" />
+    </div>
+
+    <div class="shop__filters">
+      <button type="button" class="filter-chip" [class.is-active]="!activeCategory()" (click)="selectCategory(null)">
+        Todos
+      </button>
+      @for (cat of categories; track cat.id) {
+        <button
+          type="button"
+          class="filter-chip"
+          [class.is-active]="activeCategory() === cat.id"
+          (click)="selectCategory(cat.id)"
+        >
+          <i class="{{ cat.icon }}" aria-hidden="true"></i>
+          {{ cat.name }}
+        </button>
+      }
+    </div>
+
+    <div class="shop__header">
+      <div>
+        <span class="section-heading__eyebrow">Loja</span>
+        <h1 class="section-heading__title">
+          @if (activeCategory()) {
+            {{ categoryName(activeCategory()!) }}
+          } @else {
+            Todos os produtos
+          }
+        </h1>
+        <p class="section-heading__desc">{{ filtered().length }} produto(s) encontrado(s)</p>
+      </div>
+    </div>
+
+    @if (filtered().length > 0) {
+      <div class="shop__grid">
+        @for (product of filtered(); track product.id) {
+          <app-product-card [product]="product" (addToCart)="onAddToCart($event)"></app-product-card>
+        }
+      </div>
+    } @else {
+      <div class="shop__empty">
+        <i class="ri-search-eye-line" aria-hidden="true"></i>
+        <p>Nenhum produto encontrado com esse filtro.</p>
+      </div>
+    }
+  </div>
+</section>

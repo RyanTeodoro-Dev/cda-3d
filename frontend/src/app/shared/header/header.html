@@ -1,0 +1,72 @@
+<header class="site-header" [class.is-scrolled]="isScrolled()" [class.is-open]="isMobileOpen()">
+  <div class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__marquee" role="marquee" aria-label="Nova coleção, exclusividade com até 60% OFF">
+        <div class="topbar__marquee-track">
+          @for (item of marqueeRepeat; track $index) {
+            <span class="topbar__marquee-item">NOVA COLEÇÃO <span class="topbar__marquee-dot">•</span> EXCLUSIVIDADE COM ATÉ 60% OFF</span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-dock">
+    <div class="container nav-dock__inner">
+      <div class="main-row">
+        <a routerLink="/" class="logo" (click)="closeMobile()">
+          <img src="img/cda-logo.png" alt="CDA 3D" class="logo__mark" />
+          <span class="logo__word">CDA <strong>3D</strong></span>
+        </a>
+
+        <form class="search" (submit)="onSearchSubmit($event, searchInput)">
+          <i class="ri-search-line search__icon" aria-hidden="true"></i>
+          <input #searchInput type="search" name="busca" placeholder="Buscar produtos..." aria-label="Buscar produtos" />
+        </form>
+
+        <div class="main-row__right">
+          <nav class="nav">
+            <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Início</a>
+            <a routerLink="/loja" routerLinkActive="is-active">Loja</a>
+          </nav>
+
+          <div class="actions">
+            <a routerLink="/carrinho" class="cart-btn" aria-label="Ver carrinho" (click)="closeMobile()">
+              <i class="ri-shopping-cart-2-line" aria-hidden="true"></i>
+              @if (cart.totalQty() > 0) {
+                <span class="cart-btn__badge">{{ cart.totalQty() }}</span>
+              }
+            </a>
+
+            <button
+              type="button"
+              class="menu-toggle"
+              [class.is-open]="isMobileOpen()"
+              [attr.aria-expanded]="isMobileOpen()"
+              aria-label="Abrir menu"
+              (click)="toggleMobile()"
+            >
+              <span class="menu-toggle__bar"></span>
+              <span class="menu-toggle__bar"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-panel" [class.is-open]="isMobileOpen()">
+    <div class="mobile-panel__inner">
+      <form class="mobile-panel__search" (submit)="onSearchSubmit($event, mobileSearchInput)">
+        <i class="ri-search-line search__icon" aria-hidden="true"></i>
+        <input #mobileSearchInput type="search" name="busca-mobile" placeholder="Buscar produtos..." aria-label="Buscar produtos" />
+      </form>
+
+      <nav class="mobile-panel__list">
+        <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobile()">Início</a>
+        <a routerLink="/loja" routerLinkActive="is-active" (click)="closeMobile()">Loja</a>
+        <a routerLink="/carrinho" routerLinkActive="is-active" (click)="closeMobile()">Carrinho</a>
+      </nav>
+    </div>
+  </div>
+</header>

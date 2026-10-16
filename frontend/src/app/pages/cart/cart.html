@@ -1,0 +1,65 @@
+<section class="section cart-page">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__eyebrow">Seu pedido</span>
+      <h1 class="section-heading__title">Carrinho</h1>
+    </div>
+
+    @if (cart.lines().length > 0) {
+      <div class="cart-page__grid">
+        <div class="cart-list">
+          @for (line of cart.lines(); track line.product.id) {
+            <div class="cart-line">
+              <div class="cart-line__thumb" [style.background]="line.product.tint">
+                @if (line.product.images?.length) {
+                  <img [src]="line.product.images![0]" [alt]="line.product.name" />
+                } @else {
+                  <i class="{{ line.product.icon }}" aria-hidden="true"></i>
+                }
+              </div>
+
+              <div class="cart-line__info">
+                <a [routerLink]="['/produto', line.product.slug]" class="cart-line__name">{{ line.product.name }}</a>
+                <span class="cart-line__unit">{{ formatPrice(line.product.price) }} un.</span>
+              </div>
+
+              <div class="qty-stepper">
+                <button type="button" (click)="updateQty(line.product.id, line.item.qty - 1)" aria-label="Diminuir quantidade">−</button>
+                <span>{{ line.item.qty }}</span>
+                <button type="button" (click)="updateQty(line.product.id, line.item.qty + 1)" aria-label="Aumentar quantidade">+</button>
+              </div>
+
+              <span class="cart-line__total">{{ formatPrice(line.product.price * line.item.qty) }}</span>
+
+              <button type="button" class="cart-line__remove" (click)="remove(line.product.id)" aria-label="Remover item">
+                <i class="ri-delete-bin-line" aria-hidden="true"></i>
+              </button>
+            </div>
+          }
+        </div>
+
+        <aside class="cart-summary">
+          <h2>Resumo</h2>
+          <div class="cart-summary__row">
+            <span>Subtotal</span>
+            <strong>{{ formatPrice(cart.subtotal()) }}</strong>
+          </div>
+          <p class="cart-summary__note">Frete e forma de pagamento são combinados direto no WhatsApp.</p>
+
+          <a routerLink="/checkout" class="btn btn--primary btn--block btn--cart-slide">
+            <span class="btn__label">Continuar para entrega</span>
+            <i class="ri-arrow-right-line btn__icon" aria-hidden="true"></i>
+          </a>
+
+          <a routerLink="/loja" class="cart-summary__continue">Continuar comprando</a>
+        </aside>
+      </div>
+    } @else {
+      <div class="cart-page__empty">
+        <i class="ri-shopping-cart-2-line" aria-hidden="true"></i>
+        <p>Seu carrinho está vazio.</p>
+        <a routerLink="/loja" class="btn btn--primary">Ver produtos</a>
+      </div>
+    }
+  </div>
+</section>

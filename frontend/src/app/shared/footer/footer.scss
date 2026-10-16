@@ -1,0 +1,173 @@
+.site-footer {
+  position: relative;
+  margin: 20px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  color: var(--texto-secundario);
+  padding-top: 56px;
+}
+
+/* Gradiente bem sutil atrás de tudo, só pra dar uma profundidade — o
+   rodapé continua branco, isso aqui é quase imperceptível. */
+.site-footer__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(125% 125% at 50% 0%, transparent 55%, rgba(var(--cor-primaria-rgb), 0.06) 100%);
+}
+
+.site-footer__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 32px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-brand__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--cor-texto);
+}
+
+.footer-brand__logo img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.footer-brand__logo strong {
+  color: var(--cor-detalhe);
+}
+
+.footer-brand__desc {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto);
+  margin-bottom: 4px;
+}
+
+.footer-col a {
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: var(--cor-primaria);
+}
+
+.footer-col__text {
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.site-footer__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-block: 20px;
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+}
+
+@media (max-width: 900px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== NOME GIGANTE COM HOVER ====================
+   Três textos empilhados exatamente no mesmo lugar: um contorno fraco
+   (só aparece no hover), um traço que se desenha sozinho ao carregar a
+   página, e um terceiro colorido que só fica visível dentro do círculo
+   que segue o mouse (a "lanterna"), via mask com radialGradient. */
+.site-footer__wordmark {
+  position: relative;
+  z-index: 1;
+  display: none;
+  height: 260px;
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .site-footer__wordmark {
+    display: block;
+  }
+}
+
+.wordmark-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.wordmark-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  letter-spacing: 0.02em;
+  fill: transparent;
+  stroke-width: 0.4;
+}
+
+.wordmark-outline {
+  stroke: var(--cor-borda);
+  transition: opacity 0.3s ease;
+}
+
+.wordmark-draw {
+  stroke: var(--cor-primaria);
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: wordmark-draw-in 4s ease-in-out forwards;
+}
+
+@keyframes wordmark-draw-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

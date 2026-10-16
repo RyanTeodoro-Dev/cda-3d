@@ -1,0 +1,135 @@
+.promo-carousel-section {
+  padding-block: 32px;
+}
+
+.carousel {
+  position: relative;
+  /* Trava num teto de largura pra imagem (1800px de origem) nunca precisar
+     esticar além do tamanho real dela — depois disso o navegador amplia
+     pixels de verdade, o que borra o texto embutido nas artes. */
+  max-width: 2200px;
+  margin-inline: auto;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.carousel__track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Usado só no instante do teleporte entre o slide-clone e o slide real
+   equivalente, pra esse "salto" não aparecer animado. */
+.carousel__track--no-transition {
+  transition: none;
+}
+
+/* Comprido e fino, tipo o banner da Gocase — proporção FIXA de 18:5
+   (3,6:1) em qualquer tamanho de tela. Desenhando as artes exatamente
+   nessa proporção (ver medida recomendada no components/promo-carousel),
+   a imagem preenche o quadro certinho, sem cortar nada. */
+.carousel__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 18 / 5;
+}
+
+.carousel__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ==================== SETAS ==================== */
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--cor-primaria);
+  font-size: 1.4rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.carousel:hover .carousel__arrow {
+  opacity: 1;
+}
+
+.carousel__arrow:hover {
+  background: #fff;
+}
+
+.carousel__arrow--prev {
+  left: 16px;
+}
+
+.carousel__arrow--next {
+  right: 16px;
+}
+
+/* ==================== INDICADORES ==================== */
+.carousel__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.carousel__dot:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.carousel__dot.is-active {
+  width: 24px;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .carousel {
+    border-radius: 18px;
+  }
+
+  .carousel__arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+    opacity: 1;
+  }
+
+  .carousel__arrow--prev {
+    left: 10px;
+  }
+
+  .carousel__arrow--next {
+    right: 10px;
+  }
+}

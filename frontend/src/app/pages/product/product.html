@@ -1,0 +1,151 @@
+@if (product(); as p) {
+  <section class="section product-page">
+    <div class="container product-page__grid">
+      <div class="product-page__gallery">
+        <div class="product-page__thumb" [style.background]="p.tint">
+          @if (p.badge) {
+            <span
+              class="badge product-page__badge"
+              [class.badge--novo]="p.badge === 'Novo'"
+              [class.badge--desconto]="p.badge === 'Oferta'"
+              [class.badge--top]="p.badge === 'Mais vendido'"
+            >{{ p.badge }}</span>
+          }
+          @if (discountPercent(p)) {
+            <span class="badge badge--desconto product-page__badge product-page__badge--discount">-{{ discountPercent(p) }}%</span>
+          }
+          @if (p.images?.length) {
+            <img [src]="p.images![selectedImage()]" [alt]="p.name" class="product-page__photo" />
+          } @else {
+            <i class="{{ p.icon }} product-page__icon" aria-hidden="true"></i>
+          }
+        </div>
+
+        @if (p.images && p.images.length > 1) {
+          <div class="product-page__thumbs">
+            @for (img of p.images; track img; let i = $index) {
+              <button
+                type="button"
+                class="product-page__thumb-btn"
+                [class.is-active]="selectedImage() === i"
+                (click)="selectImage(i)"
+              >
+                <img [src]="img" [alt]="p.name + ' - foto ' + (i + 1)" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="product-page__info">
+        <a routerLink="/loja" class="product-page__back">
+          <i class="ri-arrow-left-line" aria-hidden="true"></i>
+          Voltar para a loja
+        </a>
+
+        <h1 class="product-page__name">{{ p.name }}</h1>
+
+        <div class="product-page__price-row">
+          <span class="product-page__price">{{ formatPrice(p.price) }}</span>
+          @if (p.compareAtPrice) {
+            <span class="product-page__compare">{{ formatPrice(p.compareAtPrice) }}</span>
+          }
+          @if (discountPercent(p)) {
+            <span class="badge badge--desconto product-page__discount-pill">-{{ discountPercent(p) }}% OFF</span>
+          }
+        </div>
+
+        @if (p.colors && p.colors.length > 0) {
+          <div class="product-page__colors">
+            <span class="product-page__colors-label">
+              Cor: <strong>{{ p.colors[selectedColorIndex()].name }}</strong>
+            </span>
+            <div class="product-page__colors-row">
+              @for (c of p.colors; track c.name; let i = $index) {
+                <button
+                  type="button"
+                  class="color-swatch"
+                  [class.is-active]="selectedColorIndex() === i"
+                  (click)="selectColor(i)"
+                >
+                  <span class="color-swatch__dot" [style.background]="c.hex"></span>
+                  {{ c.name }}
+                </button>
+              }
+            </div>
+          </div>
+        } @else {
+          <p class="product-page__colors-single">Cor: <strong>Única</strong></p>
+        }
+
+        <p class="product-page__desc">{{ p.description }}</p>
+
+        <ul class="product-page__highlights">
+          @for (h of highlights; track h.text) {
+            <li>
+              <i class="{{ h.icon }}" aria-hidden="true"></i>
+              {{ h.text }}
+            </li>
+          }
+        </ul>
+
+        <dl class="product-page__details">
+          @for (d of p.details; track d.label) {
+            <div class="product-page__detail">
+              <dt>{{ d.label }}</dt>
+              <dd>{{ d.value }}</dd>
+            </div>
+          }
+        </dl>
+
+        <p class="product-page__prazo">
+          <i class="ri-truck-line" aria-hidden="true"></i>
+          Produto feito sob encomenda. Após a confirmação da compra, será preparado e enviado em até 1 a 4 dias úteis.
+        </p>
+
+        <div class="product-page__actions">
+          <div class="qty-stepper">
+            <button type="button" (click)="decrement()" aria-label="Diminuir quantidade">−</button>
+            <span>{{ qty() }}</span>
+            <button type="button" (click)="increment()" aria-label="Aumentar quantidade">+</button>
+          </div>
+
+          <div class="product-page__buttons">
+            <button type="button" class="btn btn--ghost btn--cart-slide" (click)="addToCart()">
+              <span class="btn__label">Adicionar no carrinho</span>
+              <i class="ri-shopping-cart-2-line btn__icon" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="btn btn--primary btn--cart-slide" (click)="buyNow()">
+              <span class="btn__label">Comprar agora</span>
+              <span class="btn__icon btn__icon--text" aria-hidden="true">$</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (relatedProducts().length > 0) {
+      <div class="container product-page__related">
+        <div class="section-heading">
+          <span class="section-heading__eyebrow">Combina com</span>
+          <h2 class="section-heading__title">Você também pode gostar</h2>
+        </div>
+
+        <div class="product-page__related-grid">
+          @for (item of relatedProducts(); track item.id) {
+            <app-product-card [product]="item" (addToCart)="onRelatedAddToCart($event)"></app-product-card>
+          }
+        </div>
+      </div>
+    }
+  </section>
+} @else {
+  <section class="section product-page__not-found">
+    <div class="container">
+      <i class="ri-error-warning-line" aria-hidden="true"></i>
+      <p>Produto não encontrado.</p>
+      <a routerLink="/loja" class="btn btn--primary">Voltar para a loja</a>
+    </div>
+  </section>
+}

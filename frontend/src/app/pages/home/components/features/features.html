@@ -1,0 +1,11 @@
+<section class="section features" appRevealOnScroll>
+  <div class="container features__grid">
+    @for (item of items; track item.title) {
+      <div class="feature">
+        <span class="feature__icon"><i class="{{ item.icon }}" aria-hidden="true"></i></span>
+        <h3 class="feature__title">{{ item.title }}</h3>
+        <p class="feature__desc">{{ item.desc }}</p>
+      </div>
+    }
+  </div>
+</section>

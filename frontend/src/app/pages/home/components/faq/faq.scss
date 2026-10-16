@@ -1,0 +1,195 @@
+.faq .section-heading {
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Teto de largura bem menor que o container (que é full-bleed) — sem
+   isso o bloco do chat só preenchia 100% da largura disponível e o
+   margin:auto não tinha espaço sobrando pra centralizar de verdade,
+   ficando com as bolhas grudadas na esquerda e a resposta "torta" em
+   relação ao título centralizado acima. */
+.faq-chat {
+  max-width: 560px;
+  margin-inline: auto;
+  /* Centralizado de verdade e depois puxado um pouco pra direita com um
+     deslocamento fixo em px — usar margens desiguais não funciona bem
+     aqui porque o container é full-bleed (a largura livre varia demais
+     entre telas, então a mesma margem ora quase não desloca nada, ora
+     empurra o bloco quase pra fora da tela). translateX desloca sempre
+     a mesma quantidade, não importa a largura da tela. */
+  transform: translateX(80px);
+}
+
+@media (max-width: 900px) {
+  .faq-chat {
+    transform: translateX(24px);
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-chat {
+    transform: translateX(12px);
+  }
+}
+
+.faq-chat__item {
+  margin-bottom: 16px;
+}
+
+/* Linha do gatilho: a bolha de pergunta fica coladinha no ícone de
+   +/-, sem esticar pro resto da largura — igual uma mensagem de chat. */
+.faq-trigger {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-bubble--question {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 26px;
+  border-radius: 20px;
+  background: var(--fundo-claro);
+  color: var(--cor-texto);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.faq-trigger:hover .faq-bubble--question {
+  background: rgba(var(--cor-primaria-rgb), 0.1);
+}
+
+.faq-bubble--question.is-open {
+  background: rgba(var(--cor-primaria-rgb), 0.16);
+  color: var(--cor-primaria);
+}
+
+/* O ícone "sticker" espiando por cima do canto da bolha — agora como um
+   selo colorido (fundo + glifo branco), tipo ícone de app, em vez de um
+   ícone monocromático solto. */
+.faq-bubble__icon {
+  position: absolute;
+  top: -18px;
+  left: -12px;
+  display: inline-flex;
+  filter: drop-shadow(0 3px 5px rgba(20, 24, 45, 0.25));
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.faq-bubble__icon--right {
+  left: auto;
+  right: -12px;
+  transform: rotate(8deg);
+}
+
+.faq-bubble__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.15rem;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.faq-bubble__whatsapp-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.faq-trigger__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  font-size: 1.4rem;
+  color: var(--texto-secundario);
+  transition: color 0.2s ease;
+}
+
+.faq-trigger__toggle.is-open {
+  color: var(--cor-primaria);
+}
+
+/* Resposta: aparece embaixo, recuada, como se fosse a réplica no chat. */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-left: 64px;
+  opacity: 0;
+  transition: grid-template-rows 0.35s ease, opacity 0.3s ease, margin 0.35s ease;
+}
+
+.faq-answer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.faq-answer__inner {
+  overflow: hidden;
+}
+
+.faq-bubble--answer {
+  display: inline-block;
+  max-width: 400px;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: var(--cor-primaria);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 560px) {
+  .faq-answer {
+    margin-left: 24px;
+  }
+
+  .faq-bubble--question {
+    font-size: 0.94rem;
+    padding: 14px 20px;
+  }
+
+  .faq-bubble--answer {
+    font-size: 0.92rem;
+    padding: 14px 18px;
+  }
+
+  .faq-bubble__badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  .faq-bubble__whatsapp-icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer,
+  .faq-bubble--question,
+  .faq-trigger__toggle {
+    transition: none;
+  }
+}

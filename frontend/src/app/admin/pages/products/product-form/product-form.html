@@ -1,0 +1,181 @@
+<div class="adm-page">
+  <div class="adm-page__header">
+    <a routerLink="/adm-cda/produtos" class="adm-page__back">
+      <i class="ri-arrow-left-line" aria-hidden="true"></i>
+      Voltar para produtos
+    </a>
+    <h1>{{ isEditing() ? 'Editar produto' : 'Novo produto' }}</h1>
+  </div>
+
+  <form class="adm-form" [formGroup]="form" (ngSubmit)="save()">
+    @if (formSubmitted() && form.invalid) {
+      <p class="adm-form-error">
+        <i class="ri-error-warning-line" aria-hidden="true"></i>
+        Preencha os campos obrigatórios destacados em vermelho antes de salvar.
+      </p>
+    }
+
+    <section class="adm-form-card">
+      <h2>Informações básicas</h2>
+
+      <div class="adm-field">
+        <label for="name">Nome do produto</label>
+        <input id="name" type="text" formControlName="name" placeholder="Ex: Miniatura Harry Potter" />
+      </div>
+
+      <div class="adm-field-row">
+        <div class="adm-field">
+          <label for="category">Categoria</label>
+          <select id="category" formControlName="category">
+            <option value="" disabled>Selecione</option>
+            @for (c of categories; track c.id) {
+              <option [value]="c.id">{{ c.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="adm-field">
+          <label for="badge">Selo</label>
+          <select id="badge" formControlName="badge">
+            <option value="">Nenhum</option>
+            <option value="Novo">Novo</option>
+            <option value="Mais vendido">Mais vendido</option>
+            <option value="Oferta">Oferta</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="adm-checkbox-field" [class.is-disabled]="isFeaturedLimitReached()">
+          <input type="checkbox" formControlName="featured" />
+          <span>Mostrar em destaque na home</span>
+        </label>
+        @if (isFeaturedLimitReached()) {
+          <p class="adm-form-hint">
+            Limite de {{ otherFeaturedCount() }}/5 produtos em destaque atingido — a home só mostra os 5 primeiros.
+            Desmarque outro produto pra usar este.
+          </p>
+        }
+      </div>
+    </section>
+
+    <section class="adm-form-card">
+      <h2>Preço</h2>
+
+      <div class="adm-field-row">
+        <div class="adm-field">
+          <label for="price">Preço (R$)</label>
+          <input id="price" type="number" min="0" step="0.01" formControlName="price" />
+        </div>
+
+        <div class="adm-field">
+          <label for="compareAtPrice">Preço "de" (opcional, pra mostrar desconto)</label>
+          <input id="compareAtPrice" type="number" min="0" step="0.01" formControlName="compareAtPrice" />
+        </div>
+      </div>
+    </section>
+
+    <section class="adm-form-card">
+      <h2>Descrição</h2>
+      <div class="adm-field">
+        <textarea formControlName="description" rows="4" placeholder="Descrição do produto..."></textarea>
+      </div>
+    </section>
+
+    <section class="adm-form-card">
+      <div class="adm-form-card__header">
+        <h2>Fotos</h2>
+        <label class="adm-add-btn" [class.is-disabled]="uploading()">
+          <i class="ri-upload-2-line" aria-hidden="true"></i>
+          {{ uploading() ? 'Enviando...' : 'Adicionar foto' }}
+          <input type="file" accept="image/*" multiple hidden [disabled]="uploading()" (change)="onFilesSelected($event)" />
+        </label>
+      </div>
+
+      @if (images.length > 0) {
+        <div class="adm-dyn-list">
+          @for (img of images.controls; track $index) {
+            <div class="adm-dyn-row">
+              <span class="adm-dyn-row__preview">
+                <img [src]="img.value" alt="" />
+              </span>
+              <span class="adm-dyn-row__filename">Foto {{ $index + 1 }}</span>
+              <button type="button" class="adm-icon-btn adm-icon-btn--danger" (click)="removeImage($index)" aria-label="Remover foto">
+                <i class="ri-close-line" aria-hidden="true"></i>
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="adm-form-hint">Nenhuma foto ainda — envie direto do computador ou do celular.</p>
+      }
+    </section>
+
+    <section class="adm-form-card">
+      <h2>Cores disponíveis</h2>
+      <p class="adm-form-hint">Clique pra selecionar as cores em que esse produto sai. Se não tiver a cor certa na paleta, use o botão de cor personalizada.</p>
+
+      <div class="adm-palette">
+        @for (swatch of colorPalette; track swatch.name) {
+          <button
+            type="button"
+            class="adm-palette__swatch"
+            [class.is-selected]="isColorSelected(swatch.name)"
+            [style.background]="swatch.hex"
+            [attr.title]="swatch.name"
+            (click)="togglePaletteColor(swatch)"
+          ></button>
+        }
+
+        <button type="button" class="adm-palette__custom" title="Cor personalizada (RGB)" (click)="addCustomColor()">
+          <i class="ri-add-line" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      @if (colors.length > 0) {
+        <div class="adm-dyn-list">
+          @for (c of colors.controls; track $index) {
+            <div class="adm-dyn-row" [formGroup]="c">
+              <input type="color" formControlName="hex" class="adm-dyn-row__color" />
+              <input type="text" formControlName="name" placeholder="Ex: Azul, Rosa + Branco..." />
+              <button type="button" class="adm-icon-btn adm-icon-btn--danger" (click)="removeColor($index)" aria-label="Remover cor">
+                <i class="ri-close-line" aria-hidden="true"></i>
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="adm-form-hint">Sem opções selecionadas — a página do produto vai mostrar "Cor: Única".</p>
+      }
+    </section>
+
+    <section class="adm-form-card">
+      <div class="adm-form-card__header">
+        <h2>Detalhes técnicos</h2>
+        <button type="button" class="adm-add-btn" (click)="addDetail()">
+          <i class="ri-add-line" aria-hidden="true"></i> Adicionar detalhe
+        </button>
+      </div>
+
+      <div class="adm-dyn-list">
+        @for (d of details.controls; track $index) {
+          <div class="adm-dyn-row" [formGroup]="d">
+            <input type="text" formControlName="label" placeholder="Ex: Altura" class="adm-dyn-row__label" />
+            <input type="text" formControlName="value" placeholder="Ex: 22 cm" />
+            <button type="button" class="adm-icon-btn adm-icon-btn--danger" (click)="removeDetail($index)" aria-label="Remover detalhe">
+              <i class="ri-close-line" aria-hidden="true"></i>
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+
+    <div class="adm-form-actions">
+      <button type="button" class="btn btn--ghost" (click)="cancel()">Cancelar</button>
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        <i class="ri-save-line" aria-hidden="true"></i>
+        {{ saving() ? 'Salvando...' : (isEditing() ? 'Salvar alterações' : 'Criar produto') }}
+      </button>
+    </div>
+  </form>
+</div>

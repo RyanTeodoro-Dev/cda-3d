@@ -1,0 +1,1225 @@
+/* Fonte Poppins (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+/* ============================================
+        IDENTIDADE VISUAL — CDA 3D
+   ============================================ */
+:root {
+  /* Cor primária (navy da marca) */
+  --cor-primaria: #273871;
+  --cor-primaria-rgb: 39, 56, 113;
+  --cor-primaria-hover: #1b2957;
+
+  /* Cor secundária */
+  --cor-secundaria: #273871;
+
+  /* Cor de detalhes e destaques (dourado da marca) */
+  --cor-detalhe: #c0a03a;
+  --cor-detalhe-rgb: 192, 160, 58;
+  --cor-detalhe-hover: #a88a2e;
+
+  /* Texto e fundo */
+  --cor-texto: #000000;
+  --texto-secundario: #5c6270;
+  --cor-fundo: #ffffff;
+  --fundo-claro: #f5f6fb;
+  --fundo-elevado: #ffffff;
+  --cor-borda: #e5e7f0;
+
+  /* Estados */
+  --cor-sucesso-fundo: #e8f7ee;
+  --cor-sucesso-texto: #1e9e5a;
+  --cor-erro-fundo: #fdecec;
+  --cor-erro-texto: #d64545;
+  --cor-estrela: #c0a03a;
+  --cor-whatsapp: #25d366;
+  --cor-whatsapp-hover: #20ba5a;
+
+  /* Escala de cantos arredondados — mesmos valores em todo o site */
+  --radius-btn: 10px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+
+  /* Sombras — consistentes em cards, banners e elementos elevados */
+  --shadow-sm: 0 2px 8px rgba(20, 24, 45, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 24, 45, 0.08);
+  --shadow-lg: 0 20px 48px rgba(20, 24, 45, 0.12);
+
+  /* Cor de destaque do painel admin (/adm-cda) — mesma cor primária
+     (navy) da loja, só com nome próprio pras classes .adm-*. */
+  --cor-admin-accent: var(--cor-primaria);
+  --cor-admin-accent-rgb: var(--cor-primaria-rgb);
+  --cor-admin-accent-hover: var(--cor-primaria-hover);
+}
+
+/* ==================== RESET E ESTILOS GLOBAIS ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+}
+
+html {
+  /* Sem height:100% de propósito: um html/body com altura travada em
+     100% da viewport, mais cedo ou mais tarde, acaba virando ele mesmo
+     um contêiner de scroll interno (por causa da regra de overflow-x/-y
+     "mismatch" da spec de CSS, que promove overflow-y pra "auto" quando
+     só overflow-x é declarado) — e isso quebra o `position: sticky` do
+     header, porque o scroll "de verdade" passa a rolar dentro do html/
+     body em vez de rolar o viewport. Sem altura travada aqui, html/body
+     crescem naturalmente com o conteúdo e o scroll normal do navegador
+     (o único que existe) funciona como o sticky espera. */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==================== LAYOUT ==================== */
+.container {
+  /* Sem max-width de propósito: o conteúdo ocupa a tela inteira, não fica
+     centralizado numa faixa estreita no meio em monitores largos. */
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 40px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+
+.section {
+  padding-block: 72px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 48px;
+  }
+}
+
+.section-heading {
+  max-width: 620px;
+  margin-bottom: 40px;
+}
+
+.section-heading__eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-detalhe);
+  margin-bottom: 10px;
+}
+
+.section-heading__title {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin-bottom: 10px;
+}
+
+.section-heading__desc {
+  color: var(--texto-secundario);
+  font-size: 1rem;
+}
+
+.section-heading--split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: none;
+}
+
+@media (max-width: 640px) {
+  .section-heading--split {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .section-heading--split > a {
+    flex: 0 0 auto;
+  }
+}
+
+/* ==================== PÁGINAS LEGAIS (Termos / Privacidade) ==================== */
+.legal-page__container {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.legal-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.legal-page__back:hover {
+  color: var(--cor-primaria);
+}
+
+.legal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.legal-content h2 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.legal-content p {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--texto-secundario);
+}
+
+.legal-content a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+.legal-content a:hover {
+  text-decoration: underline;
+}
+
+/* ==================== ANIMAÇÃO DE SCROLL REVEAL ====================
+   Usada pela diretiva appRevealOnScroll nas seções das páginas.
+   Fica global porque é aplicada diretamente no host de vários
+   componentes diferentes (View Encapsulation não alcança o host). */
+.hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hidden {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==================== BOTÃO PADRÃO (CTA) ====================
+   Um círculo nasce no centro do botão e cresce cobrindo tudo no
+   hover, revelando a cor invertida; o ícone gira apontando pra onde
+   o cursor está, via a diretiva [appBtnPointer]. */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: 14px 28px;
+  border-radius: var(--radius-btn);
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.6s ease, border-color 0.6s ease, background-color 0.6s ease;
+}
+
+.btn__circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.btn:hover .btn__circle,
+.btn:focus-visible .btn__circle {
+  transform: translate(-50%, -50%) scale(40);
+}
+
+.btn__label,
+.btn__icon {
+  position: relative;
+  z-index: 1;
+}
+
+.btn__icon {
+  display: inline-flex;
+  transition: transform 0.15s linear;
+  transform: rotate(var(--btn-angle, -45deg));
+}
+
+.btn__icon--text {
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.btn--primary {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: var(--cor-primaria-hover);
+}
+
+.btn--gold {
+  background: var(--cor-detalhe);
+  color: #1a1400;
+}
+
+.btn--gold .btn__circle {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.btn--gold:hover,
+.btn--gold:focus-visible {
+  background: var(--cor-detalhe-hover);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+.btn--ghost .btn__circle {
+  background: rgba(var(--cor-primaria-rgb), 0.08);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  background: var(--fundo-claro);
+}
+
+.btn--light {
+  background: #fff;
+  color: var(--cor-primaria);
+}
+
+.btn--light .btn__circle {
+  background: rgba(var(--cor-primaria-rgb), 0.08);
+}
+
+.btn--whatsapp {
+  background: var(--cor-whatsapp);
+  color: #fff;
+}
+
+.btn--whatsapp:hover,
+.btn--whatsapp:focus-visible {
+  background: var(--cor-whatsapp-hover);
+}
+
+.btn--compact {
+  padding: 10px 20px;
+  font-size: 0.85rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn:disabled .btn__circle {
+  transform: translate(-50%, -50%) scale(0) !important;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn__circle,
+  .btn__icon {
+    transition: none;
+  }
+}
+
+/* ==================== BOTÃO "ADICIONAR NO CARRINHO" ====================
+   Variante só pros botões de adicionar ao carrinho: no hover, o texto some
+   e só sobra o ícone do carrinho centralizado no botão. */
+.btn--cart-slide {
+  border-radius: var(--radius-btn);
+}
+
+.btn--cart-slide.btn--compact {
+  padding-block: 13px;
+  font-size: 0.92rem;
+}
+
+.btn--cart-slide .btn__label {
+  transition: opacity 0.25s ease;
+}
+
+.btn--cart-slide .btn__icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+.btn--cart-slide:hover .btn__label,
+.btn--cart-slide:focus-visible .btn__label {
+  opacity: 0;
+}
+
+.btn--cart-slide:hover .btn__icon,
+.btn--cart-slide:focus-visible .btn__icon {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--cart-slide .btn__label,
+  .btn--cart-slide .btn__icon {
+    transition: none;
+  }
+}
+
+/* ==================== BOTÃO COM SETA DESLIZANTE ====================
+   No hover, o texto desliza um pouco pra esquerda e a setinha desliza e
+   aparece vindo da direita — sem o círculo que cresce. */
+.btn--slide-reveal {
+  overflow: hidden;
+}
+
+.btn--slide-reveal .btn__label {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn--slide-reveal .btn__icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  opacity: 0;
+  transform: translate(14px, -50%) rotate(0deg) !important;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.btn--slide-reveal:hover .btn__label,
+.btn--slide-reveal:focus-visible .btn__label {
+  transform: translateX(-10px);
+}
+
+.btn--slide-reveal:hover .btn__icon,
+.btn--slide-reveal:focus-visible .btn__icon {
+  opacity: 1;
+  transform: translate(0, -50%) rotate(0deg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--slide-reveal .btn__label,
+  .btn--slide-reveal .btn__icon {
+    transition: none;
+  }
+}
+
+/* ==================== SELETOR DE QUANTIDADE ==================== */
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--cor-borda);
+  width: fit-content;
+}
+
+.qty-stepper button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: var(--fundo-claro);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--cor-primaria);
+}
+
+.qty-stepper span {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ==================== BADGES / SELOS DE PRODUTO ==================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge--novo {
+  background: var(--fundo-claro);
+  color: var(--cor-primaria);
+}
+
+.badge--desconto {
+  background: #fdecec;
+  color: var(--cor-erro-texto);
+}
+
+.badge--top {
+  background: #fbf3df;
+  color: #8a6d1a;
+}
+
+/* ==================== PAINEL ADMIN (/adm-cda) ====================
+   Classes usadas pelas telas de dashboard/produtos/formulário do painel
+   admin. Ficam aqui (globais) em vez de repetidas em cada componente,
+   já que várias telas do admin compartilham o mesmo visual de cards/
+   tabela/formulário. */
+.adm-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1100px;
+}
+
+.adm-page__header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cor-admin-accent);
+}
+
+.adm-page__header p {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+}
+
+.adm-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.adm-page__back:hover {
+  color: var(--cor-admin-accent);
+}
+
+.adm-page__cta {
+  width: fit-content;
+}
+
+/* ---------- cards de estatística (dashboard) ---------- */
+.adm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .adm-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.adm-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--shadow-sm);
+}
+
+.adm-stat-card__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(var(--cor-admin-accent-rgb), 0.1);
+  color: var(--cor-admin-accent);
+  font-size: 1.2rem;
+}
+
+.adm-stat-card__icon--gold {
+  background: rgba(var(--cor-detalhe-rgb), 0.16);
+  color: var(--cor-detalhe-hover);
+}
+
+.adm-stat-card__icon--red {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+}
+
+.adm-stat-card strong {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.adm-stat-card p {
+  font-size: 0.8rem;
+  color: var(--texto-secundario);
+}
+
+/* ---------- painel com lista recente (dashboard) ---------- */
+.adm-panel {
+  padding: 20px 22px;
+  border-radius: var(--radius-card);
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--shadow-sm);
+}
+
+.adm-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.adm-panel__header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.adm-panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cor-admin-accent);
+}
+
+.adm-panel__link:hover {
+  text-decoration: underline;
+}
+
+.adm-panel__empty {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--texto-secundario);
+  font-size: 0.88rem;
+}
+
+.adm-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-btn);
+  transition: background-color 0.15s ease;
+}
+
+.adm-recent-item:hover {
+  background: var(--fundo-claro);
+}
+
+.adm-recent-item__thumb {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  overflow: hidden;
+  color: rgba(var(--cor-admin-accent-rgb), 0.4);
+}
+
+.adm-recent-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adm-recent-item__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-recent-item__info strong {
+  font-size: 0.88rem;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-recent-item__info small {
+  font-size: 0.76rem;
+  color: var(--texto-secundario);
+}
+
+.adm-recent-item__price {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-admin-accent);
+}
+
+/* ---------- toolbar (lista de produtos) ---------- */
+.adm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.adm-toolbar__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 16px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--cor-borda);
+  background: #fff;
+}
+
+.adm-toolbar__search i {
+  color: var(--texto-secundario);
+}
+
+.adm-toolbar__search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.adm-toolbar__cta {
+  flex-shrink: 0;
+}
+
+/* ---------- tabela de produtos ---------- */
+.adm-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--cor-borda);
+  background: #fff;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.adm-table th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-secundario);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.adm-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 0.88rem;
+  vertical-align: middle;
+}
+
+.adm-table tr:last-child td {
+  border-bottom: none;
+}
+
+.adm-table__product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adm-table__product strong {
+  display: block;
+  color: var(--cor-texto);
+}
+
+.adm-table__product small {
+  color: var(--texto-secundario);
+  font-size: 0.76rem;
+}
+
+.adm-table__thumb {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  color: rgba(var(--cor-admin-accent-rgb), 0.4);
+}
+
+.adm-table__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adm-table__price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.adm-table__muted {
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+}
+
+.adm-table__featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--cor-detalhe-rgb), 0.16);
+  color: var(--cor-detalhe-hover);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.adm-table__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.adm-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: var(--fundo-claro);
+  color: var(--cor-admin-accent);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.adm-icon-btn:hover {
+  background: rgba(var(--cor-admin-accent-rgb), 0.12);
+}
+
+.adm-icon-btn--danger {
+  color: var(--cor-erro-texto);
+}
+
+.adm-icon-btn--danger:hover {
+  background: var(--cor-erro-fundo);
+}
+
+.adm-confirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+
+.adm-confirm button {
+  border: none;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-confirm__yes {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+}
+
+.adm-confirm__no {
+  background: var(--fundo-claro);
+  color: var(--texto-secundario);
+}
+
+/* ---------- formulário de produto ---------- */
+.adm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 720px;
+}
+
+.adm-form-card {
+  padding: 22px 24px;
+  border-radius: var(--radius-card);
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adm-form-card h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cor-admin-accent);
+}
+
+.adm-form-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.adm-field input[type='text'],
+.adm-field input[type='number'],
+.adm-field select,
+.adm-field textarea {
+  padding: 11px 14px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--cor-borda);
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--cor-texto);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.adm-field input:focus,
+.adm-field select:focus,
+.adm-field textarea:focus {
+  border-color: var(--cor-admin-accent);
+}
+
+.adm-field input.ng-invalid.ng-touched,
+.adm-field select.ng-invalid.ng-touched,
+.adm-field textarea.ng-invalid.ng-touched {
+  border-color: var(--cor-erro-texto);
+}
+
+.adm-form-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--radius-btn);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.adm-field textarea {
+  resize: vertical;
+}
+
+.adm-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+@media (max-width: 600px) {
+  .adm-field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- paleta de cores ---------- */
+.adm-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.adm-palette__swatch {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--cor-borda);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.adm-palette__swatch:hover {
+  transform: scale(1.1);
+}
+
+.adm-palette__swatch.is-selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--cor-admin-accent);
+}
+
+.adm-palette__custom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px dashed var(--cor-borda);
+  background: #fff;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.adm-palette__custom:hover {
+  border-color: var(--cor-admin-accent);
+  color: var(--cor-admin-accent);
+}
+
+.adm-checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  cursor: pointer;
+  padding-bottom: 11px;
+}
+
+.adm-checkbox-field input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--cor-admin-accent);
+  cursor: pointer;
+}
+
+.adm-checkbox-field.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.adm-checkbox-field.is-disabled input {
+  cursor: not-allowed;
+}
+
+.adm-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--cor-admin-accent);
+  background: transparent;
+  color: var(--cor-admin-accent);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.adm-add-btn:hover {
+  background: var(--fundo-claro);
+}
+
+.adm-add-btn.is-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.adm-dyn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adm-dyn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adm-dyn-row input[type='text'] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--cor-borda);
+  font-size: 0.88rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.adm-dyn-row input[type='text']:focus {
+  border-color: var(--cor-admin-accent);
+}
+
+.adm-dyn-row__label {
+  max-width: 200px;
+  flex: 0 0 200px !important;
+}
+
+.adm-dyn-row__filename {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+.adm-dyn-row__preview {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fundo-claro);
+  color: rgba(0, 0, 0, 0.3);
+}
+
+.adm-dyn-row__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adm-dyn-row__color {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.adm-form-hint {
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+}
+
+.adm-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+/* ---------- botões globais (.btn) dentro do painel admin ----------
+   O painel usa roxo como cor de destaque (diferente do navy da loja),
+   então os botões .btn--primary/.btn--ghost ganham essa cor só quando
+   renderizados dentro da área de conteúdo do admin. */
+.adm-content .btn--primary {
+  background: var(--cor-admin-accent);
+}
+
+.adm-content .btn--primary:hover,
+.adm-content .btn--primary:focus-visible {
+  background: var(--cor-admin-accent-hover);
+}
+
+.adm-content .btn--primary .btn__circle {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.adm-content .btn--ghost {
+  color: var(--cor-admin-accent);
+  border-color: var(--cor-admin-accent);
+}
+
+.adm-content .btn--ghost .btn__circle {
+  background: rgba(var(--cor-admin-accent-rgb), 0.08);
+}

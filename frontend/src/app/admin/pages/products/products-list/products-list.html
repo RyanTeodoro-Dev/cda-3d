@@ -1,0 +1,112 @@
+<div class="adm-page">
+  <div class="adm-page__header">
+    <h1>Produtos</h1>
+    <p>{{ filtered().length }} produto(s) no catálogo.</p>
+  </div>
+
+  <div class="adm-toolbar">
+    <div class="adm-toolbar__search">
+      <i class="ri-search-line" aria-hidden="true"></i>
+      <input type="text" placeholder="Buscar produto..." [value]="search()" (input)="onSearchInput($event)" />
+    </div>
+
+    <a routerLink="/adm-cda/produtos/novo" class="btn btn--primary adm-toolbar__cta">
+      <i class="ri-add-line" aria-hidden="true"></i>
+      Novo produto
+    </a>
+  </div>
+
+  @if (filtered().length > 0) {
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th>Preço</th>
+            <th>Selo</th>
+            <th>Destaque</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of filtered(); track p.id) {
+            <tr>
+              <td>
+                <div class="adm-table__product">
+                  <span class="adm-table__thumb" [style.background]="p.tint">
+                    @if (p.images?.length) {
+                      <img [src]="p.images![0]" [alt]="p.name" />
+                    } @else {
+                      <i [class]="p.icon" aria-hidden="true"></i>
+                    }
+                  </span>
+                  <div>
+                    <strong>{{ p.name }}</strong>
+                    <small>/{{ p.slug }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>{{ categoryName(p.category) }}</td>
+              <td>
+                <div class="adm-table__price">
+                  {{ formatPrice(p.price) }}
+                  @if (discountPercent(p.price, p.compareAtPrice); as pct) {
+                    <span class="badge badge--desconto">-{{ pct }}%</span>
+                  }
+                </div>
+              </td>
+              <td>
+                @if (p.badge) {
+                  <span
+                    class="badge"
+                    [class.badge--novo]="p.badge === 'Novo'"
+                    [class.badge--desconto]="p.badge === 'Oferta'"
+                    [class.badge--top]="p.badge === 'Mais vendido'"
+                  >{{ p.badge }}</span>
+                } @else {
+                  <span class="adm-table__muted">—</span>
+                }
+              </td>
+              <td>
+                @if (isFeaturedOnHome(p.id)) {
+                  <span class="adm-table__featured" title="Aparece na home agora">
+                    <i class="ri-star-fill" aria-hidden="true"></i>
+                    Na home
+                  </span>
+                } @else if (p.featured) {
+                  <span class="adm-table__muted" title="Marcado em destaque, mas fora do limite de 5 exibidos na home">
+                    Fora do limite
+                  </span>
+                } @else {
+                  <span class="adm-table__muted">—</span>
+                }
+              </td>
+              <td>
+                <div class="adm-table__actions">
+                  <a [routerLink]="['/adm-cda/produtos', p.id, 'editar']" class="adm-icon-btn" aria-label="Editar">
+                    <i class="ri-pencil-line" aria-hidden="true"></i>
+                  </a>
+
+                  @if (confirmingDeleteId() === p.id) {
+                    <div class="adm-confirm">
+                      <span>Excluir?</span>
+                      <button type="button" class="adm-confirm__yes" (click)="confirmDelete(p.id)">Sim</button>
+                      <button type="button" class="adm-confirm__no" (click)="cancelDelete()">Não</button>
+                    </div>
+                  } @else {
+                    <button type="button" class="adm-icon-btn adm-icon-btn--danger" (click)="askDelete(p.id)" aria-label="Excluir">
+                      <i class="ri-delete-bin-line" aria-hidden="true"></i>
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="adm-panel__empty">Nenhum produto encontrado.</p>
+  }
+</div>

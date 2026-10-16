@@ -1,0 +1,80 @@
+<section class="section testimonials" appRevealOnScroll>
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-heading__eyebrow">Depoimentos</span>
+      <h2 class="section-heading__title">O que dizem nossos clientes</h2>
+      <p class="section-heading__desc">Avaliações reais de quem já recebeu pedidos da CDA 3D.</p>
+    </div>
+
+    <div class="testimonials__columns">
+      <div class="testimonials__col">
+        <div class="testimonials__track testimonials__track--slow">
+          @for (t of firstColumn; track $index) {
+            <figure class="testimonial-card">
+              <blockquote class="testimonial-card__quote">"{{ t.quote }}"</blockquote>
+              <figcaption class="testimonial-card__footer">
+                <span class="testimonial-card__avatar" [style.background]="t.color">
+                  <i class="ri-user-3-fill" aria-hidden="true"></i>
+                </span>
+                <div class="testimonial-card__info">
+                  <cite class="testimonial-card__name">{{ t.name }}</cite>
+                  <span class="testimonial-card__stars">
+                    @for (s of stars; track s) {
+                      <i class="{{ starIcon(starState(t.rating, s)) }}" [class.is-empty]="starState(t.rating, s) === 'empty'" aria-hidden="true"></i>
+                    }
+                  </span>
+                </div>
+              </figcaption>
+            </figure>
+          }
+        </div>
+      </div>
+
+      <div class="testimonials__col testimonials__col--md">
+        <div class="testimonials__track testimonials__track--medium">
+          @for (t of secondColumn; track $index) {
+            <figure class="testimonial-card">
+              <blockquote class="testimonial-card__quote">"{{ t.quote }}"</blockquote>
+              <figcaption class="testimonial-card__footer">
+                <span class="testimonial-card__avatar" [style.background]="t.color">
+                  <i class="ri-user-3-fill" aria-hidden="true"></i>
+                </span>
+                <div class="testimonial-card__info">
+                  <cite class="testimonial-card__name">{{ t.name }}</cite>
+                  <span class="testimonial-card__stars">
+                    @for (s of stars; track s) {
+                      <i class="{{ starIcon(starState(t.rating, s)) }}" [class.is-empty]="starState(t.rating, s) === 'empty'" aria-hidden="true"></i>
+                    }
+                  </span>
+                </div>
+              </figcaption>
+            </figure>
+          }
+        </div>
+      </div>
+
+      <div class="testimonials__col testimonials__col--lg">
+        <div class="testimonials__track testimonials__track--fast">
+          @for (t of thirdColumn; track $index) {
+            <figure class="testimonial-card">
+              <blockquote class="testimonial-card__quote">"{{ t.quote }}"</blockquote>
+              <figcaption class="testimonial-card__footer">
+                <span class="testimonial-card__avatar" [style.background]="t.color">
+                  <i class="ri-user-3-fill" aria-hidden="true"></i>
+                </span>
+                <div class="testimonial-card__info">
+                  <cite class="testimonial-card__name">{{ t.name }}</cite>
+                  <span class="testimonial-card__stars">
+                    @for (s of stars; track s) {
+                      <i class="{{ starIcon(starState(t.rating, s)) }}" [class.is-empty]="starState(t.rating, s) === 'empty'" aria-hidden="true"></i>
+                    }
+                  </span>
+                </div>
+              </figcaption>
+            </figure>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

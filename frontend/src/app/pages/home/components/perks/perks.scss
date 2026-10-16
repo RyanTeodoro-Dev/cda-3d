@@ -1,0 +1,156 @@
+.perks {
+  padding-block: 22px;
+}
+
+.perks__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 18px 28px;
+  border-radius: var(--radius-card);
+  background: var(--fundo-claro);
+}
+
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.perk__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--cor-primaria);
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.perk__text {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+  white-space: nowrap;
+}
+
+.perk__divider {
+  width: 1px;
+  height: 26px;
+  background: var(--cor-borda);
+}
+
+/* Os três ícones seguem o mesmo padrão: o traço se desenha (stroke-dasharray
+   via truque do pathLength=1) e os detalhes (rodas, pontinhos, círculo)
+   "estouram" na sequência — dispara ao entrar na tela e de novo no hover. */
+.truck__body,
+.truck__cab,
+.truck__line,
+.banknote__body,
+.percent__body,
+.percent__line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.banknote__pop,
+.percent__pop,
+.truck__wheel {
+  transform-origin: center;
+  transform-box: fill-box;
+  opacity: 0;
+  transform: scale(0);
+}
+
+@keyframes perk-icon-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes perk-icon-pop {
+  0% { opacity: 0; transform: scale(0); }
+  60% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Caminhão */
+.perks.show .perk__icon--truck {
+  .truck__body { animation: perk-icon-draw 0.45s ease 0.1s forwards; }
+  .truck__cab { animation: perk-icon-draw 0.4s ease 0.3s forwards; }
+  .truck__line { animation: perk-icon-draw 0.3s ease 0.55s forwards; }
+  .truck__wheel { animation: perk-icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards; }
+  .truck__wheel--right { animation-delay: 0.7s; }
+}
+
+.perk:hover .perk__icon--truck .truck__wheel {
+  animation: perk-icon-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Cédula de dinheiro (parcelamos sua compra) */
+.perks.show .perk__icon--banknote {
+  .banknote__body { animation: perk-icon-draw 0.5s ease forwards; }
+  .banknote__pop--circle { animation: perk-icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s forwards; }
+  .banknote__pop--dot-left { animation: perk-icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.53s forwards; }
+  .banknote__pop--dot-right { animation: perk-icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards; }
+}
+
+.perk:hover .perk__icon--banknote .banknote__pop {
+  animation: perk-icon-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Selo de porcentagem (até 60% de desconto) */
+.perks.show .perk__icon--percent {
+  .percent__body { animation: perk-icon-draw 0.5s ease forwards; }
+  .percent__line { animation: perk-icon-draw 0.4s ease 0.16s forwards; }
+  .percent__pop--dot1 { animation: perk-icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s forwards; }
+  .percent__pop--dot2 { animation: perk-icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.53s forwards; }
+}
+
+.perk:hover .perk__icon--percent .percent__pop {
+  animation: perk-icon-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .truck__body,
+  .truck__cab,
+  .truck__line,
+  .truck__wheel,
+  .banknote__body,
+  .banknote__pop,
+  .percent__body,
+  .percent__line,
+  .percent__pop {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .perks__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+
+  .perk {
+    justify-content: flex-start;
+  }
+
+  .perk__text {
+    font-size: 0.85rem;
+    white-space: normal;
+  }
+
+  .perk__divider {
+    display: none;
+  }
+}

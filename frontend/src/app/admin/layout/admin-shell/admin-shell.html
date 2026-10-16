@@ -1,0 +1,58 @@
+<div class="adm-shell" [class.adm-shell--nav-open]="isMobileNavOpen()">
+  <aside class="adm-sidebar">
+    <div class="adm-sidebar__brand">
+      <span class="adm-sidebar__brand-mark">CDA</span>
+      <span class="adm-sidebar__brand-text">3D <small>Admin</small></span>
+    </div>
+
+    <nav class="adm-sidebar__nav">
+      <a
+        routerLink="/adm-cda"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="is-active"
+        class="adm-sidebar__link"
+        (click)="closeMobileNav()"
+      >
+        <i class="ri-dashboard-3-line" aria-hidden="true"></i>
+        Visão geral
+      </a>
+      <a
+        routerLink="/adm-cda/produtos"
+        routerLinkActive="is-active"
+        class="adm-sidebar__link"
+        (click)="closeMobileNav()"
+      >
+        <i class="ri-box-3-line" aria-hidden="true"></i>
+        Produtos
+      </a>
+    </nav>
+
+    <button type="button" class="adm-sidebar__logout" (click)="logout()">
+      <i class="ri-logout-box-r-line" aria-hidden="true"></i>
+      Sair
+    </button>
+  </aside>
+
+  <div class="adm-main">
+    <header class="adm-topbar">
+      <button type="button" class="adm-topbar__burger" (click)="toggleMobileNav()" aria-label="Abrir menu">
+        <i class="ri-menu-line" aria-hidden="true"></i>
+      </button>
+
+      <span class="adm-topbar__title">Painel administrativo</span>
+
+      <span class="adm-topbar__user">
+        <i class="ri-user-3-fill" aria-hidden="true"></i>
+        Administração
+      </span>
+    </header>
+
+    <main class="adm-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  @if (isMobileNavOpen()) {
+    <div class="adm-shell__backdrop" (click)="closeMobileNav()"></div>
+  }
+</div>

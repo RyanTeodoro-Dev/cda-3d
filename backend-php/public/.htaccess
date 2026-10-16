@@ -1,0 +1,13 @@
+# CDA 3D -- backend PHP. Toda requisição cai no front controller (index.php),
+# exceto arquivos que realmente existem (as fotos em /uploads/).
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+# Nunca lista o conteúdo de nenhuma pasta se alguém acessar ela direto.
+Options -Indexes
+
+# A proteção contra executar .php dentro de /uploads fica no .htaccess
+# dedicado daquela pasta (public/uploads/.htaccess) -- <Directory> não é
+# uma diretiva válida dentro de um .htaccess, só em config de servidor.

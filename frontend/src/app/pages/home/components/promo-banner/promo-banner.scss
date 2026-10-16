@@ -1,0 +1,26 @@
+.promo-banner-section {
+  padding-block: 32px;
+}
+
+/* Mesmo tamanho e tratamento visual do carrossel de destaque: a arte
+   agora vem em 1800x500px, a mesma resolução dos banners do carrossel. */
+.promo-image-banner {
+  display: block;
+  max-width: 2200px;
+  margin-inline: auto;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.promo-image-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .promo-image-banner {
+    border-radius: 18px;
+  }
+}

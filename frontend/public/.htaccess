@@ -1,0 +1,43 @@
+# CDA 3D — configuração pra hospedagem compartilhada (Apache/cPanel).
+
+# Redireciona tudo pra HTTPS (a HostGator já emite certificado gratis via AutoSSL).
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# SPA: qualquer rota que não seja um arquivo/pasta real cai no index.html,
+# pro próprio Angular Router decidir o que mostrar (senão /loja, /carrinho
+# etc. dão 404 ao dar F5 direto na URL).
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+# Cache forte pros arquivos com hash no nome (JS/CSS gerados pelo build);
+# o index.html nunca é cacheado, pra sempre pegar a versão nova do app.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
+
+<Files "index.html">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </IfModule>
+</Files>
+
+# Compressão (menos dados trafegados, primeira carga mais rápida).
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Headers de segurança básicos.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

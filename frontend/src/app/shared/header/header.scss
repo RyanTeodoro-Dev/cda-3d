@@ -1,0 +1,440 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* Sem isso, o navegador ajusta a rolagem sozinho quando o header muda de
+     altura ao rolar, o que dispara o estado "rolado" de novo e de novo. */
+  overflow-anchor: none;
+}
+
+/* ==================== TOPBAR (recolhe ao rolar) ====================
+   Colapsa com a técnica de grid-template-rows (1fr → 0fr) em vez de
+   max-height: max-height anima uma altura "de mentira" e, combinado com
+   o texto do marquee rolando por baixo, dava um efeito fantasma/borrado
+   feio durante a transição. grid-template-rows anima a altura real do
+   conteúdo, sem esse artefato. */
+.topbar {
+  display: grid;
+  grid-template-rows: 1fr;
+  background: var(--cor-primaria);
+  color: #fff;
+  font-size: 0.8rem;
+  transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+}
+
+.site-header.is-scrolled .topbar {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ==================== FAIXA EM LOOP ====================
+   Mesma ideia do "infinite ribbon" de referência: uma trilha com o texto
+   repetido várias vezes, deslizando por CSS puro (translateX 0 → -50%).
+   Como as cópias são idênticas, o ponto de -50% é visualmente igual ao
+   de 0%, então o loop fica perfeitamente contínuo, sem "salto". */
+.topbar__marquee {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 9px;
+}
+
+.topbar__marquee-track {
+  display: flex;
+  width: max-content;
+  animation: topbar-marquee 26s linear infinite;
+}
+
+.topbar__marquee-item {
+  flex: 0 0 auto;
+  padding-inline: 20px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.topbar__marquee-dot {
+  color: var(--cor-detalhe);
+  margin-inline: 2px;
+}
+
+@keyframes topbar-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar__marquee-track {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+}
+
+.topbar__marquee-item:first-child {
+  padding-left: 40px;
+}
+
+/* ==================== NAV DOCK ====================
+   Só dá o respiro (padding) pra barra "flutuar" com uma margem visível
+   dos cantos da tela ao rolar — o cartão em si (fundo, blur, sombra,
+   largura menor) é todo do `.main-row` logo abaixo. */
+.nav-dock {
+  position: relative;
+  z-index: 2;
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda);
+  transition: background 0.3s ease, border-color 0.3s ease, padding-block 0.3s ease;
+}
+
+/* A barra "sumir" (ficar transparente) ao rolar só faz sentido no desktop,
+   onde ela vira um cartão flutuante menor com fundo com blur por cima do
+   conteúdo (ver .main-row abaixo). No mobile ela tem que continuar sólida
+   sempre -- sem isso o conteúdo da página aparecia por trás dela ao rolar. */
+@media (min-width: 901px) {
+  .site-header.is-scrolled .nav-dock {
+    background: transparent;
+    border-bottom-color: transparent;
+    padding-block: 14px;
+  }
+}
+
+/* ==================== BARRA PRINCIPAL ====================
+   Flex de 2 blocos (logo à esquerda, nav+carrinho à direita) — a busca
+   fica posicionada de forma absoluta e centralizada no meio da barra,
+   independente da largura de cada lado. Ao rolar, ela DIMINUI DE TAMANHO
+   de verdade: fica mais estreita, centralizada, com cantos arredondados
+   (não em pílula) e um cartão com blur flutuando sobre o conteúdo —
+   não só mais fina, um cartão visivelmente menor. */
+.main-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition:
+    max-width 0.3s ease,
+    padding 0.3s ease,
+    border-radius 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.site-header.is-scrolled .main-row {
+  padding-block: 8px;
+}
+
+@media (min-width: 901px) {
+  .site-header.is-scrolled .main-row {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: 8px 20px;
+    border-radius: 14px;
+    border-color: var(--cor-borda);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.main-row__right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo__mark {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.site-header.is-scrolled .logo__mark {
+  width: 28px;
+  height: 28px;
+}
+
+.logo__word {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--cor-primaria);
+  letter-spacing: 0.01em;
+}
+
+.logo__word strong {
+  color: var(--cor-detalhe);
+}
+
+/* Centralizada de verdade: posicionada de forma absoluta no meio da
+   `.main-row`, então fica no centro da barra independente da largura da
+   logo à esquerda ou do bloco de nav/carrinho à direita. */
+.search {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 380px;
+}
+
+.search__icon {
+  position: absolute;
+  left: 14px;
+  color: var(--texto-secundario);
+}
+
+.search input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+  background: var(--fundo-claro);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.search input:focus {
+  border-color: var(--cor-primaria);
+}
+
+/* Links de navegação viram "botões fantasma" (fundo aparece no hover). */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.nav a {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav a:hover {
+  background: var(--fundo-claro);
+}
+
+.nav a.is-active {
+  color: var(--cor-primaria);
+  background: var(--fundo-claro);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--fundo-claro);
+  font-size: 1.15rem;
+  color: var(--cor-primaria);
+  transition: background 0.2s ease, width 0.3s ease, height 0.3s ease, font-size 0.3s ease;
+}
+
+.site-header.is-scrolled .cart-btn {
+  width: 36px;
+  height: 36px;
+  font-size: 1.02rem;
+}
+
+.cart-btn:hover {
+  background: #ecedf7;
+}
+
+.cart-btn__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--cor-detalhe);
+  color: #1a1400;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/* ==================== BOTÃO HAMBÚRGUER ANIMADO ====================
+   Duas barras que giram e se cruzam formando um X. */
+.menu-toggle {
+  display: none;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--fundo-claro);
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle__bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cor-primaria);
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle__bar:first-child {
+  transform: translateY(-3px);
+}
+
+.menu-toggle__bar:last-child {
+  transform: translateY(3px);
+}
+
+.menu-toggle.is-open .menu-toggle__bar:first-child {
+  transform: translateY(0) rotate(45deg);
+}
+
+.menu-toggle.is-open .menu-toggle__bar:last-child {
+  transform: translateY(0) rotate(-45deg);
+}
+
+/* ==================== PAINEL MOBILE ==================== */
+.mobile-panel {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .topbar__marquee-item:first-child {
+    padding-left: 16px;
+  }
+
+  .main-row {
+    gap: 12px;
+  }
+
+  .search,
+  .nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Com o menu aberto, o header vira fixed de verdade (em vez de sticky):
+     sticky depende do scroll do documento pra "grudar" no topo, e travar
+     o scroll do html/body enquanto a página já estava rolada fazia esse
+     cálculo quebrar -- a barra sumia (ficava lá em cima, fora da tela). */
+  .site-header.is-open {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  /* Painel fixo, mas como um cartão flutuante compacto (não cobre a tela
+     inteira) -- fica ancorado logo abaixo do header, com margem nos lados
+     e altura só do necessário pro conteúdo, deixando o resto da página
+     visível ao redor. Fixo (não acordeão) então não "sobe" nem some ao
+     rolar a página por trás dele. */
+  .mobile-panel {
+    display: block;
+    position: fixed;
+    top: calc(var(--mobile-panel-offset, 112px) + 10px);
+    left: 14px;
+    right: 14px;
+    z-index: 1;
+    max-height: calc(100vh - var(--mobile-panel-offset, 112px) - 24px);
+    overflow-y: auto;
+    background: var(--cor-fundo);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  }
+
+  .mobile-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .mobile-panel__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .mobile-panel__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-panel__search .search__icon {
+    left: 14px;
+  }
+
+  .mobile-panel__search input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+    background: var(--fundo-claro);
+    font-size: 0.88rem;
+    outline: none;
+  }
+
+  .mobile-panel__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-weight: 600;
+  }
+
+  .mobile-panel__list a.is-active {
+    color: var(--cor-primaria);
+  }
+}

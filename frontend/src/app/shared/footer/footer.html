@@ -1,0 +1,90 @@
+<footer class="site-footer">
+  <div class="site-footer__glow" aria-hidden="true"></div>
+
+  <div class="container site-footer__grid">
+    <div class="footer-brand">
+      <a routerLink="/" class="footer-brand__logo">
+        <img src="img/cda-logo.png" alt="CDA 3D" />
+        <span>CDA <strong>3D</strong></span>
+      </a>
+      <p class="footer-brand__desc">
+        Peças, decoração, organizadores e presentes personalizados, impressos em 3D sob encomenda.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <a routerLink="/">Início</a>
+      <a routerLink="/loja">Loja</a>
+      <a routerLink="/carrinho">Carrinho</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Categorias</h4>
+      <a routerLink="/loja/miniaturas">Miniaturas</a>
+      <a routerLink="/loja/decoracao">Decoração</a>
+      <a routerLink="/loja/personalizados">Personalizados</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a routerLink="/termos-de-uso">Termos de Uso</a>
+      <a routerLink="/politica-de-privacidade">Política de Privacidade</a>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <span>© {{ year }} CDA 3D. CNPJ 67.025.802/0001-27. Todos os direitos reservados.</span>
+  </div>
+
+  <div class="site-footer__wordmark">
+    <svg
+      #wordmarkSvg
+      viewBox="0 0 300 100"
+      class="wordmark-svg"
+      (mouseenter)="onWordmarkEnter()"
+      (mouseleave)="onWordmarkLeave()"
+      (mousemove)="onWordmarkMove($event)"
+    >
+      <defs>
+        <linearGradient id="wordmark-rainbow">
+          @if (hovered()) {
+            <stop offset="0%" stop-color="#c0a03a" />
+            <stop offset="25%" stop-color="#ef5da8" />
+            <stop offset="50%" stop-color="#25d366" />
+            <stop offset="75%" stop-color="#4cc9f0" />
+            <stop offset="100%" stop-color="#273871" />
+          }
+        </linearGradient>
+
+        <radialGradient id="wordmark-reveal" gradientUnits="userSpaceOnUse" [attr.cx]="maskCx()" [attr.cy]="maskCy()" r="20%">
+          <stop offset="0%" stop-color="white" />
+          <stop offset="100%" stop-color="black" />
+        </radialGradient>
+        <mask id="wordmark-mask">
+          <rect x="0" y="0" width="100%" height="100%" fill="url(#wordmark-reveal)" />
+        </mask>
+      </defs>
+
+      <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" class="wordmark-text wordmark-outline" [style.opacity]="hovered() ? 0.7 : 0">
+        CDA 3D
+      </text>
+
+      <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" class="wordmark-text wordmark-draw">
+        CDA 3D
+      </text>
+
+      <text
+        x="50%"
+        y="50%"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        class="wordmark-text wordmark-rainbow"
+        stroke="url(#wordmark-rainbow)"
+        mask="url(#wordmark-mask)"
+      >
+        CDA 3D
+      </text>
+    </svg>
+  </div>
+</footer>

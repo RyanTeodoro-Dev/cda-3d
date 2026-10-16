@@ -1,0 +1,21 @@
+# Node / Angular
+frontend/node_modules/
+frontend/.angular/
+
+# Segredos locais (nunca commitar)
+backend-php/config.local.php
+backend-java-referencia/secrets.properties
+
+# Java / Maven
+backend-java-referencia/target/
+backend-java-referencia/data/
+backend-java-referencia/uploads/
+backend-java-referencia/*.log
+
+# Uploads reais do backend PHP (fotos enviadas pelo admin)
+backend-php/public/uploads/*
+!backend-php/public/uploads/.gitkeep
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,66 @@
+<section class="section legal-page">
+  <div class="container legal-page__container">
+    <a routerLink="/" class="legal-page__back">
+      <i class="ri-arrow-left-line" aria-hidden="true"></i>
+      Voltar para o início
+    </a>
+
+    <div class="section-heading">
+      <span class="section-heading__eyebrow">Legal</span>
+      <h1 class="section-heading__title">Política de Privacidade</h1>
+      <p class="section-heading__desc">Última atualização: {{ updatedAt }}</p>
+    </div>
+
+    <article class="legal-content">
+      <section>
+        <h2>1. Quais dados coletamos</h2>
+        <p>
+          Coletamos apenas os dados que você mesmo informa ao usar o site: nome, endereço de entrega e observações
+          do pedido, preenchidos no carrinho e no checkout. Também guardamos, no seu próprio navegador, os itens
+          que você adiciona ao carrinho (para você não os perder ao recarregar a página).
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Como usamos esses dados</h2>
+        <p>
+          Usamos essas informações exclusivamente para montar a mensagem do seu pedido, enviada para o nosso
+          WhatsApp, e para combinar a produção, o pagamento e a entrega diretamente com você.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Compartilhamento de dados</h2>
+        <p>
+          Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing. Seu endereço só é
+          repassado a serviços de entrega quando necessário para completar o seu próprio pedido.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Cookies e armazenamento local</h2>
+        <p>
+          O site usa o armazenamento local do seu navegador para manter o carrinho de compras entre visitas. Esse
+          armazenamento fica só no seu dispositivo e não é enviado a nós até você decidir finalizar um pedido.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Seus direitos</h2>
+        <p>
+          Você pode pedir a qualquer momento para consultarmos, corrigirmos ou apagarmos os dados que você nos
+          enviou em um pedido anterior — é só chamar a gente pelo WhatsApp.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Contato</h2>
+        <p>
+          Dúvidas sobre esta política podem ser enviadas pelo nosso
+          <a [href]="'https://wa.me/' + whatsappNumber" target="_blank" rel="noopener">WhatsApp</a>.
+          Responsável pelo tratamento dos dados: CDA 3D, CNPJ 67.025.802/0001-27.
+        </p>
+      </section>
+    </article>
+  </div>
+</section>

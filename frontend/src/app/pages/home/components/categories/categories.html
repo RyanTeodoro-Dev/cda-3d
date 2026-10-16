@@ -1,0 +1,14 @@
+<section class="section categories" appRevealOnScroll>
+  <div class="container">
+    <div class="categories__row">
+      @for (cat of categories; track cat.id) {
+        <a class="category-item" [routerLink]="['/loja', cat.id]">
+          <span class="category-item__photo">
+            <img [src]="cat.photo" [alt]="cat.name" loading="lazy" />
+          </span>
+          <span class="category-item__name">{{ cat.name }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
