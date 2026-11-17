@@ -1,0 +1,121 @@
+<section class="section legal-page">
+  <div class="container legal-page__container">
+    <a routerLink="/adm-cda" class="legal-page__back">
+      <i class="ri-arrow-left-line" aria-hidden="true"></i>
+      Voltar para o painel
+    </a>
+
+    <div class="section-heading">
+      <span class="section-heading__eyebrow">Painel administrativo</span>
+      <h1 class="section-heading__title">Termos de Uso da Administração</h1>
+      <p class="section-heading__desc">Última atualização: {{ updatedAt }}</p>
+    </div>
+
+    <article class="legal-content">
+      <section>
+        <h2>1. A quem estes termos se aplicam</h2>
+        <p>
+          Estes termos valem para o perfil <strong>Administração</strong>: a conta usada para entrar no painel
+          administrativo da CDA 3D (<code>/adm-cda</code>). Eles complementam os
+          <a routerLink="/termos-de-uso">Termos de Uso</a> gerais do site e se aplicam a toda pessoa autorizada pela
+          CDA 3D a usar essa conta.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Acesso e credenciais</h2>
+        <p>
+          O acesso é feito com usuário e senha. As credenciais são de uso restrito da equipe autorizada: não devem
+          ser compartilhadas com terceiros, anotadas em lugares visíveis nem usadas por quem não foi autorizado.
+        </p>
+        <p>
+          Depois do login, o acesso fica ativo apenas naquela aba do navegador e se encerra ao fechar a aba ou o
+          navegador, ou automaticamente após um tempo definido pelo sistema (12 horas na configuração padrão). Em
+          computadores ou celulares compartilhados, use sempre o botão <strong>Sair</strong> ao terminar.
+        </p>
+        <p>
+          Por segurança, após 5 tentativas de login incorretas, novas tentativas ficam bloqueadas por 15 minutos.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. O que a Administração pode fazer</h2>
+        <p>Pelo painel, o perfil Administração pode:</p>
+        <ul>
+          <li>ver a lista de produtos cadastrados na loja;</li>
+          <li>cadastrar novos produtos e editar ou excluir os existentes;</li>
+          <li>definir nome, categoria, selo (Novo, Mais vendido ou Oferta), descrição, cores e detalhes técnicos;</li>
+          <li>
+            definir o preço de venda e, opcionalmente, o preço "de" para mostrar desconto — que precisa ser maior
+            que o preço de venda;
+          </li>
+          <li>marcar produtos para a vitrine de destaques da home, até o limite de 5 produtos;</li>
+          <li>enviar e remover as fotos de cada produto.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. O que a Administração não pode fazer</h2>
+        <p>Pelo painel, o perfil Administração não pode e não deve:</p>
+        <ul>
+          <li>
+            gerenciar pedidos, pagamentos ou dados de clientes — os pedidos são fechados pelo WhatsApp da loja e
+            este painel não os recebe nem os armazena;
+          </li>
+          <li>criar ou alterar categorias, outros usuários ou as configurações do servidor, do banco de dados e do frete;</li>
+          <li>tentar acessar áreas, dados ou funções que o painel não oferece, nem burlar os limites de segurança do sistema;</li>
+          <li>usar a conta para qualquer finalidade que não seja a gestão do catálogo da CDA 3D.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Responsabilidade pelo conteúdo publicado</h2>
+        <p>
+          Tudo o que é salvo no painel aparece imediatamente na loja para os clientes. Por isso, quem usa o perfil
+          Administração é responsável por manter nomes, descrições, preços, cores e detalhes técnicos corretos e
+          atualizados, e por usar o preço "de" apenas para refletir um desconto real.
+        </p>
+        <p>
+          As fotos enviadas devem ser de produtos da CDA 3D e só podem ser usadas se a CDA 3D tiver o direito de uso
+          delas. Os formatos aceitos são JPG, JPEG, PNG, WEBP e GIF, com até 10 MB por foto. É proibido publicar
+          conteúdo ilegal, ofensivo, enganoso ou que infrinja direitos de terceiros.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Exclusão de produtos</h2>
+        <p>
+          Excluir um produto o remove da loja, junto com suas cores, detalhes técnicos e o vínculo com as fotos. Não
+          há como desfazer essa ação pelo painel, então confira o produto antes de excluir.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Segurança e uso indevido</h2>
+        <p>
+          Se você suspeitar que sua senha foi exposta ou que alguém usou a conta sem autorização, avise a CDA 3D
+          imediatamente para que as credenciais sejam trocadas. A CDA 3D pode alterar, suspender ou encerrar o acesso
+          de qualquer pessoa ao painel a qualquer momento, especialmente em caso de uso em desacordo com estes termos.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Privacidade</h2>
+        <p>
+          O painel não armazena dados pessoais de clientes. A senha da Administração é guardada de forma protegida
+          (criptografada) e nunca em texto puro. O tratamento de dados no site em geral está descrito na
+          <a routerLink="/politica-de-privacidade">Política de Privacidade</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Alterações e contato</h2>
+        <p>
+          Estes termos podem ser atualizados a qualquer momento; a versão mais recente fica sempre nesta página, com a
+          data da última atualização. Dúvidas podem ser enviadas pelo
+          <a [href]="'https://wa.me/' + whatsappNumber" target="_blank" rel="noopener">WhatsApp</a> da CDA 3D.
+        </p>
+      </section>
+    </article>
+  </div>
+</section>

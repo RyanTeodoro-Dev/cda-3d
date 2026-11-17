@@ -23,7 +23,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  grid-template-columns: 1.4fr 1fr 1.4fr 1.2fr;
   gap: 32px;
   padding-bottom: 40px;
   border-bottom: 1px solid var(--cor-borda);
@@ -83,6 +83,30 @@
 
 .footer-col a:hover {
   color: var(--cor-primaria);
+}
+
+/* Categorias em duas colunas lado a lado, cada uma só com a largura do
+   próprio texto (juntinhas). A linha cinza fininha fica na borda da 2ª
+   coluna, com o mesmo espaço dos dois lados, ligando as duas como uma
+   lista só. */
+.footer-col__split {
+  display: flex;
+  align-items: stretch;
+}
+
+.footer-col__split-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col__split-col:first-child {
+  padding-right: 20px;
+}
+
+.footer-col__split-col + .footer-col__split-col {
+  padding-left: 20px;
+  border-left: 1px solid var(--cor-borda);
 }
 
 .footer-col__text {

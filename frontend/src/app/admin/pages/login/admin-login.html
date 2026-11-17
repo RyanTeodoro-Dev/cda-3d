@@ -45,6 +45,11 @@
         <button type="submit" class="adm-login__submit adm-anim adm-anim--6" [disabled]="submitting()">
           {{ submitting() ? 'Entrando...' : 'Entrar' }}
         </button>
+
+        <p class="adm-login__terms adm-anim adm-anim--6">
+          Ao entrar, você concorda com os
+          <a routerLink="/adm-cda/termos-de-uso">Termos de Uso da Administração</a>.
+        </p>
       </form>
     </div>
   </section>

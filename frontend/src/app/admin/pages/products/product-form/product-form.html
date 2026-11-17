@@ -62,7 +62,7 @@
     <section class="adm-form-card">
       <h2>Preço</h2>
 
-      <div class="adm-field-row">
+      <div class="adm-field-row adm-field-row--top">
         <div class="adm-field">
           <label for="price">Preço (R$)</label>
           <input id="price" type="number" min="0" step="0.01" formControlName="price" />
@@ -70,7 +70,23 @@
 
         <div class="adm-field">
           <label for="compareAtPrice">Preço "de" (opcional, pra mostrar desconto)</label>
-          <input id="compareAtPrice" type="number" min="0" step="0.01" formControlName="compareAtPrice" />
+          <input
+            id="compareAtPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            formControlName="compareAtPrice"
+            aria-describedby="compareAtPrice-hint"
+            [attr.aria-invalid]="compareAtInvalid() ? 'true' : null"
+          />
+          @if (compareAtInvalid()) {
+            <p class="adm-field-error" id="compareAtPrice-hint" role="alert">
+              <i class="ri-error-warning-line" aria-hidden="true"></i>
+              O preço "de" precisa ser maior que o preço (R$) de venda.
+            </p>
+          } @else {
+            <p class="adm-form-hint" id="compareAtPrice-hint">Deve ser maior que o preço de venda. Deixe em branco se não houver desconto.</p>
+          }
         </div>
       </div>
     </section>
@@ -88,9 +104,25 @@
         <label class="adm-add-btn" [class.is-disabled]="uploading()">
           <i class="ri-upload-2-line" aria-hidden="true"></i>
           {{ uploading() ? 'Enviando...' : 'Adicionar foto' }}
-          <input type="file" accept="image/*" multiple hidden [disabled]="uploading()" (change)="onFilesSelected($event)" />
+          <input type="file" [accept]="photoAccept" multiple hidden [disabled]="uploading()" (change)="onFilesSelected($event)" />
         </label>
       </div>
+
+      <p class="adm-form-hint" id="photo-formats">
+        Formatos aceitos: {{ photoFormatsText }}. Tamanho máximo: {{ photoMaxMb }} MB por foto.
+        Você pode selecionar várias fotos de uma vez.
+      </p>
+
+      @if (uploadErrors().length > 0) {
+        <div class="adm-form-error adm-form-error--list" role="alert">
+          <i class="ri-error-warning-line" aria-hidden="true"></i>
+          <ul>
+            @for (msg of uploadErrors(); track $index) {
+              <li>{{ msg }}</li>
+            }
+          </ul>
+        </div>
+      }
 
       @if (images.length > 0) {
         <div class="adm-dyn-list">

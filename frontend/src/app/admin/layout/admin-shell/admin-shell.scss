@@ -79,6 +79,24 @@
   color: #fff;
 }
 
+/* Link discreto, logo acima do "Sair": texto pequeno e apagado, sem
+   fundo nem ícone, pra não competir com o menu principal. */
+.adm-sidebar__legal {
+  align-self: center;
+  margin-bottom: 10px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.adm-sidebar__legal:hover,
+.adm-sidebar__legal:focus-visible {
+  color: #fff;
+}
+
 .adm-sidebar__logout {
   display: flex;
   align-items: center;

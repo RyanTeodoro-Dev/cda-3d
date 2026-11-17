@@ -66,6 +66,20 @@
   margin-bottom: 28px;
 }
 
+.adm-login__terms {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--adm-text-secondary);
+  text-align: center;
+}
+
+.adm-login__terms a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .adm-login__form {
   display: flex;
   flex-direction: column;

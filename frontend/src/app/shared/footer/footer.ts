@@ -1,6 +1,7 @@
-import { Component, ElementRef, PLATFORM_ID, ViewChild, inject, signal } from '@angular/core';
+import { Component, ElementRef, PLATFORM_ID, ViewChild, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ProductService } from '../../core/services/product.service';
 
 /**
  * Rodapé com o efeito "hover-footer": um nome gigante embaixo que só revela
@@ -19,6 +20,19 @@ import { RouterLink } from '@angular/router';
 })
 export class Footer {
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly products = inject(ProductService);
+
+  /* Todas as categorias vêm do catálogo (mesma fonte do menu e da home),
+     então o rodapé nunca fica desatualizado em relação à loja. */
+  readonly categories = computed(() => this.products.getCategories());
+
+  /* Duas colunas lado a lado, lendo de cima pra baixo: a 1ª fica com a
+     metade de cima das categorias e a 2ª com o resto. */
+  readonly categoryColumns = computed(() => {
+    const all = this.categories();
+    const half = Math.ceil(all.length / 2);
+    return [all.slice(0, half), all.slice(half)];
+  });
 
   @ViewChild('wordmarkSvg') private svgRef?: ElementRef<SVGSVGElement>;
 

@@ -1,7 +1,15 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormArray,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators
+} from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { API_URL } from '../../../../core/api-url';
 import { AdminProductService } from '../../../core/services/admin-product.service';
@@ -15,6 +23,21 @@ type BadgeOption = '' | 'Novo' | 'Mais vendido' | 'Oferta';
 const DEFAULT_ICON = 'ri-box-3-line';
 const DEFAULT_TINT = '#f5f6fb';
 const FEATURED_LIMIT = 5;
+
+/* Formatos e tamanho que a API aceita em /admin/upload (ver admin_upload.php).
+   Conferidos aqui também pra avisar na hora, em vez de só falhar no envio. */
+const PHOTO_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+const PHOTO_MAX_MB = 10;
+const PHOTO_MAX_BYTES = PHOTO_MAX_MB * 1024 * 1024;
+
+/** O preço "de" (opcional) só é válido se for MAIOR que o preço de venda — senão não é desconto. */
+function compareAtPriceValidator(control: AbstractControl): ValidationErrors | null {
+  const compareAt = control.value;
+  if (compareAt === null || compareAt === undefined || compareAt === '') return null;
+
+  const price = Number(control.parent?.get('price')?.value ?? 0);
+  return Number(compareAt) > price ? null : { compareAtNotGreater: true };
+}
 
 /** Paleta de cores comuns pra escolher com 1 clique; "personalizada" cobre o resto via input RGB/hex. */
 export const COLOR_PALETTE: ProductColor[] = [
@@ -63,6 +86,12 @@ export class ProductForm implements OnInit {
   readonly formSubmitted = signal(false);
   readonly uploading = signal(false);
   readonly saving = signal(false);
+  readonly uploadErrors = signal<string[]>([]);
+
+  /** Texto e atributo `accept` do campo de fotos, derivados da mesma lista pra nunca ficarem diferentes. */
+  readonly photoFormatsText = PHOTO_EXTENSIONS.map(e => e.toUpperCase()).join(', ').replace(/, ([^,]+)$/, ' e $1');
+  readonly photoMaxMb = PHOTO_MAX_MB;
+  readonly photoAccept = PHOTO_EXTENSIONS.map(e => `.${e}`).join(',');
 
   private editingId = '';
   /* Slug e ícone/cor de fundo não são mais escolhidos pelo admin (não fazem
@@ -78,7 +107,7 @@ export class ProductForm implements OnInit {
     name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     category: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     price: new FormControl<number>(0, { nonNullable: true, validators: [Validators.required, Validators.min(0.01)] }),
-    compareAtPrice: new FormControl<number | null>(null),
+    compareAtPrice: new FormControl<number | null>(null, { validators: [compareAtPriceValidator] }),
     badge: new FormControl<BadgeOption>('', { nonNullable: true }),
     featured: new FormControl(false, { nonNullable: true }),
     description: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -127,6 +156,12 @@ export class ProductForm implements OnInit {
 
     if (this.details.length === 0) this.addDetail();
 
+    /* O preço "de" depende do preço de venda: se o preço mudar depois, a
+       validação do "de" precisa rodar de novo. */
+    this.form.controls.price.valueChanges.subscribe(() => {
+      this.form.controls.compareAtPrice.updateValueAndValidity();
+    });
+
     this.form.controls.name.valueChanges.subscribe(name => {
       if (!this.slugPinned) {
         this.resolvedSlug = slugify(name);
@@ -148,16 +183,35 @@ export class ProductForm implements OnInit {
     if (!files || !files.length) return;
 
     this.uploading.set(true);
+    this.uploadErrors.set([]);
+    const errors: string[] = [];
+
     try {
       for (const file of Array.from(files)) {
-        const formData = new FormData();
-        formData.append('file', file);
-        const { url } = await firstValueFrom(
-          this.http.post<{ url: string }>(`${API_URL}/admin/upload`, formData)
-        );
-        this.pushImage(url);
+        const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
+
+        if (!PHOTO_EXTENSIONS.includes(extension)) {
+          errors.push(`"${file.name}" não foi enviada: formato não aceito. Use ${this.photoFormatsText}.`);
+          continue;
+        }
+        if (file.size > PHOTO_MAX_BYTES) {
+          errors.push(`"${file.name}" não foi enviada: passa de ${PHOTO_MAX_MB} MB.`);
+          continue;
+        }
+
+        try {
+          const formData = new FormData();
+          formData.append('file', file);
+          const { url } = await firstValueFrom(
+            this.http.post<{ url: string }>(`${API_URL}/admin/upload`, formData)
+          );
+          this.pushImage(url);
+        } catch {
+          errors.push(`"${file.name}" não foi enviada: falha na conexão ou no servidor. Tente de novo.`);
+        }
       }
     } finally {
+      this.uploadErrors.set(errors);
       this.uploading.set(false);
       input.value = '';
     }
@@ -181,6 +235,12 @@ export class ProductForm implements OnInit {
      ele nunca aparece, sem entender por quê. */
   isFeaturedLimitReached(): boolean {
     return !this.form.controls.featured.value && this.otherFeaturedCount() >= FEATURED_LIMIT;
+  }
+
+  /** Mostra o erro do preço "de" depois de tocar no campo ou de tentar salvar. */
+  compareAtInvalid(): boolean {
+    const control = this.form.controls.compareAtPrice;
+    return control.hasError('compareAtNotGreater') && (control.touched || this.formSubmitted());
   }
 
   isColorSelected(name: string): boolean {

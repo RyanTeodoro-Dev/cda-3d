@@ -208,6 +208,29 @@ img {
   color: var(--texto-secundario);
 }
 
+.legal-content p + p,
+.legal-content p + ul {
+  margin-top: 10px;
+}
+
+.legal-content ul {
+  padding-left: 20px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--texto-secundario);
+}
+
+.legal-content code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(var(--cor-primaria-rgb), 0.08);
+  font-size: 0.85em;
+}
+
 .legal-content a {
   color: var(--cor-primaria);
   font-weight: 600;
@@ -1005,6 +1028,28 @@ img {
   font-weight: 600;
 }
 
+.adm-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cor-erro-texto);
+}
+
+.adm-form-error--list {
+  align-items: flex-start;
+}
+
+.adm-form-error--list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .adm-field textarea {
   resize: vertical;
 }
@@ -1014,6 +1059,12 @@ img {
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   align-items: end;
+}
+
+/* Campos com texto de apoio/erro embaixo (ex.: preço) alinham pelo topo,
+   senão o campo sem texto "desce" e os rótulos ficam em alturas diferentes. */
+.adm-field-row--top {
+  align-items: start;
 }
 
 @media (max-width: 600px) {

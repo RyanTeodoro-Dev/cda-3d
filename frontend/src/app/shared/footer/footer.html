@@ -19,11 +19,17 @@
       <a routerLink="/carrinho">Carrinho</a>
     </div>
 
-    <div class="footer-col">
+    <div class="footer-col footer-col--categories">
       <h4>Categorias</h4>
-      <a routerLink="/loja/miniaturas">Miniaturas</a>
-      <a routerLink="/loja/decoracao">Decoração</a>
-      <a routerLink="/loja/personalizados">Personalizados</a>
+      <div class="footer-col__split">
+        @for (column of categoryColumns(); track $index) {
+          <div class="footer-col__split-col">
+            @for (category of column; track category.id) {
+              <a [routerLink]="['/loja', category.id]">{{ category.name }}</a>
+            }
+          </div>
+        }
+      </div>
     </div>
 
     <div class="footer-col">

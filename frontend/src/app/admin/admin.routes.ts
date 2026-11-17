@@ -7,6 +7,10 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./pages/login/admin-login').then(m => m.AdminLogin)
   },
   {
+    path: 'termos-de-uso',
+    loadComponent: () => import('./pages/termos/admin-termos').then(m => m.AdminTermos)
+  },
+  {
     path: '',
     loadComponent: () => import('./layout/admin-shell/admin-shell').then(m => m.AdminShell),
     canActivate: [adminAuthGuard],
